@@ -4635,5 +4635,19 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5fM7G5su_p-Pig0oKgSKQObZTJQgCHf5Ye9-4v_d99NWD7NojGPw84MP9&s=10",
     "imagen2": "https://cards.scryfall.io/art_crop/front/8/8/8889e1ca-eec1-408b-b11e-98cc0a357a97.jpg?1783909019",
     "contenido": []
+  },
+  {
+    "id": 312,
+    "titulo": "Lathliss, reina dragón",
+    "universo": "Magic The Gathering",
+    "especie": "Dragón",
+    "habitat": "Plano desconocido",
+    "altura": "10 m",
+    "rasgos": "Dragona roja de alas enormes y cuernos curvados",
+    "descripcion1": "Los dragones encarnan la furia del maná rojo, y los que ascienden al poder entre los suyos son la expresión más violenta de esa energía. Lathliss se ganó su corona liderando a su estirpe en incursiones implacables contra las aldeas y ciudades construidas demasiado cerca de su territorio, hasta que ningún dragón se atrevió a disputarle el título.",
+    "descripcion2": "Su corte es una hueste alada: cada dragón que llega a su presencia trae consigo a otro de su camada, y a una orden suya todos arden con más furia. Si ella lo manda, sus súbditos abrasarán el mundo y lo reducirán a cenizas.",
+    "imagen": "https://cards.scryfall.io/art_crop/front/c/7/c7db2091-2888-46d4-8f4a-49f55dc80cd8.jpg?1783908846",
+    "imagen2": "https://cards.scryfall.io/art_crop/front/8/a/8a17ec4e-b508-41af-803b-32acd863e598.jpg?1789752347",
+    "contenido": []
   }
 ]
