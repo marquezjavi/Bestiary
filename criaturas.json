@@ -4649,5 +4649,19 @@
     "imagen": "https://cards.scryfall.io/art_crop/front/c/7/c7db2091-2888-46d4-8f4a-49f55dc80cd8.jpg?1783908846",
     "imagen2": "https://cards.scryfall.io/art_crop/front/8/a/8a17ec4e-b508-41af-803b-32acd863e598.jpg?1789752347",
     "contenido": []
+  },
+  {
+    "id": 313,
+    "titulo": "Dragón imperecedero",
+    "universo": "Magic The Gathering",
+    "especie": "Dragón, Zombie, No-Muerto",
+    "habitat": "Amonkhet",
+    "altura": "9 m",
+    "rasgos": "Dragón blanco de alas emplumadas. Azul y negro si vuelve como zombie.",
+    "descripcion1": "Este dragón lleva volando desde antes de que existieran las ciudades que sobrevuela, sin posarse nunca, como si el suelo fuera un concepto ajeno a él. Su nombre no es un título, es una promesa: es imperecedero porque ni siquiera morir lo aparta del cielo.",
+    "descripcion2": "En Amonkhet, donde la muerte era el paso a una segunda vida de servicio, su cadáver puede ser eternizado: regresa como un Dragón Zombie negro, sin coste ni amo, para seguir volando sobre el desierto por toda la eternidad. Vivo o muerto, el cielo sigue siendo suyo.",
+    "imagen": "https://www.mtgpics.com/pics/big/as5/009.jpg",
+    "imagen2": "https://cdn.cardsrealm.com/images/cartas/tmh2-modern-horizons-2-tokens/en/crop-med/timeless-dragon-token-4.jpeg?7689",
+    "contenido": []
   }
 ]
