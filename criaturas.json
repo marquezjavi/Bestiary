@@ -4487,5 +4487,19 @@
         "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkLQX5nXiEJM-nwN_dAtIJhh0cHQzjS0quLLAbGRm3OizFts_oXrI4PQ4&s=10"
       }
     ]
+  },
+  {
+    "id": 302,
+    "titulo": "Crepitante",
+    "universo": "Far cry",
+    "especie": "Crepitante, Planta",
+    "habitat": "Jardín Palido",
+    "altura": "3 bloques",
+    "rasgos": "Criatura alta y retorcida de madera pálida, con ojos naranjas brillantes en el pecho.",
+    "descripcion1": "El Crepitante es el monstruo que acecha en el jardín pálido, un bioma de robles blancos y musgo colgante donde todo parece dormido de día y despierta de noche. Cuando cae la oscuridad, los corazones crepitantes incrustados en los troncos dan vida a estas criaturas, que persiguen al jugador con una regla aterradora: se quedan completamente inmóviles mientras los miras, y avanzan en cuanto apartas la vista.",
+    "descripcion2": "Golpearlo no sirve de nada, porque el Crepitante no tiene vida propia: es una marioneta de su corazón. Para acabar con él hay que seguir el rastro de partículas hasta el tronco donde late su corazón y destruirlo, lo que deshace al monstruo al instante. Es el primer enemigo de Minecraft al que no se vence peleando, sino mirando.",
+    "imagen": "https://metabot.gg/web/minecraft/mobs/creaking.webp",
+    "imagen2": "https://www.jugueteriasnikki.es/8203-large_default/minecraft-figura-crepitante.jpg",
+    "contenido": []
   }
 ]
