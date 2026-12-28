@@ -4440,5 +4440,19 @@
         "texto": "Orgalorg es el ejemplo perfecto de que en Ooo nada es lo que parece: la criatura más peligrosa del cosmos pasó siglos robando botellas y recibiendo broncas del Rey Hielo. Junto a los Cometas Catalizadores que ya están en el bestiario, completa el ciclo de las entidades que cambian el destino del mundo cada mil años."
       }
     ]
+  },
+  {
+    "id": 299,
+    "titulo": "Muerte",
+    "universo": "Hora de Aventuras",
+    "especie": "Muerte, entidad cósmica",
+    "habitat": "Tierra de los muertos",
+    "altura": "X",
+    "rasgos": "Figura alta y esquelética con cabeza de caballo, cuernos y una túnica oscura.",
+    "descripcion1": "Muerte es la contraparte de Vida y el señor de la Tierra de los Muertos, el reino al que van las almas de Ooo al morir. Desde su castillo vigila el río que separa a los vivos de los muertos y decide el destino de cada espíritu que llega a su dominio, sin prisa y sin favoritismos: para Muerte, todos acaban pasando por su puerta.",
+    "descripcion2": "Pese a su cargo, no es un villano. Mantiene una amistad peculiar con el Mayordomo Menta, que conoce los rituales para invocarlo y negociar con él, y en más de una ocasión ha ayudado a Finn y Jake a recuperar almas que no debían estar en su reino todavía. Su poder es absoluto en su territorio, pero lo ejerce con una calma burocrática que lo hace aún más inquietante.",
+    "imagen": "https://m.media-amazon.com/images/M/MV5BOGFkNDc4ODItYjJkMi00NjFlLWJkZjQtZTEyMzk0OTRlMmMxXkEyXkFqcGc@._V1_QL75_UX388_.jpg",
+    "imagen2": "https://i.pinimg.com/736x/94/9c/2a/949c2af20c38c08e0bbf7e8fbef526c2.jpg",
+    "contenido": []
   }
 ]
