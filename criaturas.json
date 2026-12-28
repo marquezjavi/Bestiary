@@ -4318,5 +4318,23 @@
         "imagen": ""
       }
     ]
+  },
+  {
+    "id": 292,
+    "titulo": "Spinosaurio",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante",
+    "habitat": "Isla Sorna",
+    "altura": "13,4 m",
+    "rasgos": "Enorme vela semicircular sobre el lomo, hocico largo y estrecho parecido al de un cocodrilo, dientes cónicos para atrapar presas y brazos fuertes terminados en grandes garras.",
+    "descripcion1": "Enorme vela semicircular sobre el lomo, hocico largo y estrecho parecido al de un cocodrilo, dientes cónicos para atrapar presas y brazos fuertes terminados en grandes garras.",
+    "descripcion2": "En 2001 derribó el avión del grupo de Alan Grant y los Kirby y los persiguió por la selva y el río, atacándolos incluso desde el agua. Solo el fuego logró hacerlo huir y poner fin a su cacería.",
+    "imagen": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9350180d-511d-4d88-b17d-ff39028bbe84/dhiyv27-2abcc992-4a30-48aa-b85c-319806285252.png/v1/fill/w_1076,h_743/jurassic_park_3_spinosaurus_transparent_by_lukiethewesley13_dhiyv27-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjAyNyIsInBhdGgiOiIvZi85MzUwMTgwZC01MTFkLTRkODgtYjE3ZC1mZjM5MDI4YmJlODQvZGhpeXYyNy0yYWJjYzk5Mi00YTMwLTQ4YWEtYjg1Yy0zMTk4MDYyODUyNTIucG5nIiwid2lkdGgiOiI8PTI5MzcifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.QLzF6C9fiNdumHsMtfzE5LQ6_9cG--5_u6JMcO2vx_k",
+    "imagen2": "https://cdn.kinocheck.com/i/p1swwsj3a9.jpg",
+    "contenido": [
+      {
+        "texto": "Aunque su hocico y sus dientes están hechos para pescar, el Spinosaurus de Isla Sorna caza cualquier presa que se cruce en su territorio, incluidos otros grandes carnívoros. Nada con soltura y puede emboscar desde el río, donde su vela dorsal asomando sobre la superficie es, a veces, el único aviso de que ya es demasiado tarde."
+      }
+    ]
   }
 ]
