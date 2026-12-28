@@ -4501,5 +4501,23 @@
     "imagen": "https://metabot.gg/web/minecraft/mobs/creaking.webp",
     "imagen2": "https://www.jugueteriasnikki.es/8203-large_default/minecraft-figura-crepitante.jpg",
     "contenido": []
+  },
+  {
+    "id": 303,
+    "titulo": "Blue (Velociraptor)",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante",
+    "habitat": "Isla Nublar",
+    "altura": "1,7 m",
+    "rasgos": "Velociraptor hembra de piel gris azulada con una franja azul metálico que le recorre el cuerpo desde el ojo hasta la punta de la cola, heredada del ADN de varano de garganta negra usado en su creación.",
+    "descripcion1": "Blue fue la mayor y la beta de la manada de velociraptores del Proyecto IBRIS, criada y entrenada desde su nacimiento por Owen Grady, con quien desarrolló un vínculo de lealtad que ningún otro dinosaurio del parque mostró hacia un humano. Cuando el Indominus Rex escapó, la manada cambió de alfa y se volvió contra Owen, pero Blue acabó regresando a su lado y luchando junto a la Tyrannosaurus Rex contra el híbrido, siendo la única de sus hermanas que sobrevivió.",
+    "descripcion2": "Años después fue capturada para usar su ADN en el programa del Indoraptor y casi muere a manos de ese híbrido, al que derrotó con ayuda de Owen. Ya en libertad, Blue se reprodujo por partenogénesis y tuvo una cría, Beta, a la que protegió en los bosques de Sierra Nevada hasta que Biosyn la secuestró; tras el rescate, madre e hija volvieron a la vida salvaje.",
+    "imagen": "https://arte9.com/wp-content/uploads/2022/06/BLUE-DOMINION-3.jpg",
+    "imagen2": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0s5rQa0-MagLn6dHyy8dNtwb-X3atRBPNFqIK1wmAY1ySem2aqPnwD0I&s=10",
+    "contenido": [
+      {
+        "imagen": "https://media.entertainmentearth.com/assets/images/a8b2f4fda0124972a5e7464ad4433600lg.jpg"
+      }
+    ]
   }
 ]
