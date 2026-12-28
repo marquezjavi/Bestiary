@@ -4519,5 +4519,23 @@
         "imagen": "https://media.entertainmentearth.com/assets/images/a8b2f4fda0124972a5e7464ad4433600lg.jpg"
       }
     ]
+  },
+  {
+    "id": 304,
+    "titulo": "Mosasaurus",
+    "universo": "Jurassic World",
+    "especie": "Reptil Marino, Mutante,",
+    "habitat": "Isla Nublar, océano",
+    "altura": "18 m",
+    "rasgos": "Reptil marino colosal de mandíbulas enormes llenas de dientes cónicos, capaz de saltar fuera del agua para capturar presas en la orilla.",
+    "descripcion1": "El Mosasaurus era la estrella acuática de Jurassic World: vivía en la gran laguna central del parque y cada día devoraba un tiburón blanco ante cientos de espectadores en el espectáculo de alimentación. Durante la crisis de 2015 se comió a un Pteranodon y a la empleada Zara, y fue quien puso fin a la batalla final saltando fuera del agua, atrapando al Indominus Rex por el cuello y arrastrándolo al fondo de la laguna.",
+    "descripcion2": "Sobrevivió al abandono del parque alimentándose por su cuenta, devoró al submarino que bajó a recuperar un hueso del Indominus y acabó escapando al océano abierto cuando las compuertas de la laguna quedaron abiertas. Desde entonces es el depredador marino más grande del planeta, muy por encima de cualquier tiburón.",
+    "imagen": "https://www.dinopark.com/img/dino/Mosasaurus/Mosasaurus-highlight-image.png",
+    "imagen2": "https://image-service.zaonce.net/eyJidWNrZXQiOiJmcm9udGllci1jbXMiLCJrZXkiOiIyMDIxLTA5L21vc2FzYXVydXMucG5nIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo4NX0sInRvRm9ybWF0Ijoid2VicCIsInJlc2l6ZSI6eyJmaXQiOiJjb250YWluIn19fQ==",
+    "contenido": [
+      {
+        "texto": "Es, en efecto, el animal más grande y peligroso que InGen llegó a exhibir."
+      }
+    ]
   }
 ]
