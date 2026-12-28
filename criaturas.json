@@ -4299,5 +4299,19 @@
         "imagen": "https://www.el-carabobeno.com/wp-content/uploads/2017/12/The-Mummy-1959-Kharis-15a-1024x671.jpg"
       }
     ]
+  },
+  {
+    "id": 291,
+    "titulo": "Indominus Rex",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante",
+    "habitat": "Isla Nublar",
+    "altura": "15 m",
+    "rasgos": "Híbrido transgénico de piel pálida, casi blanca, con escamas gruesas, púas óseas en el cuello y el lomo, pequeños cuernos sobre los ojos y brazos largos terminados en grandes garras curvas.",
+    "descripcion1": "Criada en aislamiento tras devorar a su hermana, muestra una inteligencia alta y conducta destructiva. Al escapar, desata el colapso del parque, llega a interactuar con los raptores, se enfrenta a Tiranosaurioy termina cayendo ante el Mosasaurus.",
+    "descripcion2": "Base y mezclas: Parte de un genoma principal de Tyrannosaurus rex y combina ADN de otros terópodos (como Velociraptor, Giganotosaurus, Therizinosaurus, Carnotaurus o abelisáuridos/carcharodontosáuridos) y animales modernos (sepia/calamar, rana arborícola, serpientes como víbora de foseta y cocodrilos/deinosuchus).",
+    "imagen": "https://image-service.zaonce.net/eyJidWNrZXQiOiJmcm9udGllci1jbXMiLCJrZXkiOiIyMDIxLTExL2luZG9taW51c3JleF8yOTk3NjIucG5nIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo4NX0sInRvRm9ybWF0Ijoid2VicCIsInJlc2l6ZSI6eyJmaXQiOiJjb250YWluIn19fQ==",
+    "imagen2": "https://i.pinimg.com/736x/e8/2e/99/e82e99de5bed3312471db263c769179b.jpg",
+    "contenido": []
   }
 ]
