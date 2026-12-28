@@ -4368,5 +4368,23 @@
         "texto": "Años después, corrompida por el despertar de Knull, Tanis se convirtió en sacerdotisa de un culto que buscaba resucitar al dios de los simbiontes, y murió a manos del propio Cletus Kasady. El destino del simbionte Scorn sigue siendo desconocido."
       }
     ]
+  },
+  {
+    "id": 295,
+    "titulo": "Gulo",
+    "universo": "Far cry",
+    "especie": "Tejón de miel",
+    "habitat": "Kyrat",
+    "altura": "X",
+    "rasgos": "Enorme y desproporcionadamente agresivo, con el lomo grisáceo característico de su especie y una resistencia al daño que roza lo absurdo.",
+    "descripcion1": "Gulo es el animal raro que la Semana de la Moda de Kyrat reserva para los cazadores más pacientes: un tejón de miel de tamaño monstruoso que ronda las cercanías de la escuela de Pranijagat. Como todos los de su especie, no conoce el miedo; a diferencia de ellos, puede encajar una cantidad de castigo que tumbaría a un rinoceronte y seguir avanzando hacia ti.",
+    "descripcion2": "Cazarlo exige una ametralladora ligera y mucha munición, porque Gulo no huye ni se esconde: carga de frente, una y otra vez, hasta que uno de los dos cae. Su piel es una de las piezas que el señor Chiffon necesita para completar su colección de moda de Kyrat.",
+    "imagen": "https://oyster.ignimgs.com/mediawiki/apis.ign.com/far-cry-4/4/48/Fc4gulo.png?width=364&format=jpg&auto=webp&quality=80",
+    "imagen2": null,
+    "contenido": [
+      {
+        "texto": "Con Gulo se completa el set de los nueve animales raros de la Semana de la Moda de Kyrat, junto al Karkadann, el Dragón de Agua Negra, Tenzin, el Tigre Celestial, el Leopardo Sombrío, el Diablo Loco, el Oso Fantasma y Piel Gruesa."
+      }
+    ]
   }
 ]
