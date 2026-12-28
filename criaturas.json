@@ -4404,5 +4404,23 @@
         "texto": "Con él, el ciclo de vida del xenomorfo queda cerrado en el bestiario: del Abrazacaras al Revientapechos, y de ahí al Dron, el Guerrero, el Corredor, el Pretoriano y la Reina."
       }
     ]
+  },
+  {
+    "id": 297,
+    "titulo": "Tyrannosaurus Rex",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante",
+    "habitat": "Isla Nublar",
+    "altura": "13,5 m",
+    "rasgos": "Cráneo colosal con una mordida capaz de triturar hueso y metal, patas traseras musculosas y unos brazos diminutos que no le hacen ninguna falta.",
+    "descripcion1": "Clonada por InGen para el parque original, la hembra conocida como Rexy es la reina indiscutible de Isla Nublar. Sobrevivió a la caída de Jurassic Park, a décadas en libertad y a la apertura y cierre de Jurassic World, donde fue la atracción estrella del Reino del Tiranosaurio. Sus cicatrices cuentan su historia: las de los velociraptores del primer parque y las del Indominus Rex en el segundo.",
+    "descripcion2": "Rexy es el ejemplar más grande de su especie en la saga y el único T. rex confirmado vivo tras el cierre de Jurassic World. Junto al Indominus Rex y el Spinosaurio, completa el trío de grandes terópodos antagonistas de las películas.",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtCWlZ4aXsbQwHZY3Amxx4M1YMnWX7vDhJVug4DNfFNxzhamEgofEjzoDE&s=10",
+    "imagen2": "https://i.blogs.es/aec922/t-rex-roaring-in-jurassic-park/840_560.jpeg",
+    "contenido": [
+      {
+        "texto": "Rexy es el ejemplar más grande de su especie en la saga y el único T. rex confirmado vivo tras el cierre de Jurassic World. Junto al Indominus Rex y el Spinosaurio, completa el trío de grandes terópodos antagonistas de las películas."
+      }
+    ]
   }
 ]
