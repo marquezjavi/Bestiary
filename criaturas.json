@@ -4422,5 +4422,23 @@
         "texto": "Rexy es el ejemplar más grande de su especie en la saga y el único T. rex confirmado vivo tras el cierre de Jurassic World. Junto al Indominus Rex y el Spinosaurio, completa el trío de grandes terópodos antagonistas de las películas."
       }
     ]
+  },
+  {
+    "id": 298,
+    "titulo": "Orgalorg",
+    "universo": "Hora de Aventuras",
+    "especie": "Entidad cósmica",
+    "habitat": "Espacio exterior",
+    "altura": "X (variable)",
+    "rasgos": "Entidad primordial de cuerpo oscuro y tentáculos, con una boca enorme capaz de devorar mundos.",
+    "descripcion1": "Orgalorg es una de las entidades más antiguas del universo, una encarnación del Cometa Catalizador que en tiempos remotos intentó absorber el poder de los demás cometas y convertirse en el ser supremo de la existencia. Grob Gob Glob Grod lo derrotó y lo desterró a la Tierra, donde su cuerpo se redujo y su mente se apagó.",
+    "descripcion2": "Durante siglos vivió sin saberlo como Gunter, el pingüino mascota del Rey Hielo, hasta que un viaje al espacio le devolvió la memoria y su forma verdadera. Finn y Jake tuvieron que enfrentarse a él antes de que devorara el cometa que se acercaba a la Tierra, y Orgalorg acabó de nuevo reducido a pingüino, con su amenaza cósmica dormida otra vez.",
+    "imagen": "https://m.media-amazon.com/images/M/MV5BMTViOTFhMDktYTk1Ni00Y2U0LTg0OWQtZjM3YmNlZDgzNjBmXkEyXkFqcGc@._V1_.jpg",
+    "imagen2": "https://i.pinimg.com/736x/e8/2e/99/e82e99de5bed3312471db263c769179b.jpg",
+    "contenido": [
+      {
+        "texto": "Orgalorg es el ejemplo perfecto de que en Ooo nada es lo que parece: la criatura más peligrosa del cosmos pasó siglos robando botellas y recibiendo broncas del Rey Hielo. Junto a los Cometas Catalizadores que ya están en el bestiario, completa el ciclo de las entidades que cambian el destino del mundo cada mil años."
+      }
+    ]
   }
 ]
