@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "nombre": "Far cry",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Videojuego",
+      "Acción",
+      "Futurista"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Pokémon",
+    "tipo": "Universal",
+    "tematicas": [
+      "Videojuego",
+      "Animación"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "AVP Universe",
+    "tipo": "Universal",
+    "tematicas": [
+      "Alien",
+      "Terror",
+      "Cine",
+      "Videojuego",
+      "Comics",
+      "Espacio exterior"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "One Piece",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Anime",
+      "Animación",
+      "Fantasía",
+      "Piratas",
+      "Océano",
+      "Mar",
+      "Manga"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Marvel",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Comics",
+      "Superhéroes",
+      "Fantasía",
+      "Ciencia ficción",
+      "Aliens"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Dragon Ball",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Anime",
+      "Manga",
+      "Lucha",
+      "Fantasía",
+      "Universo"
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "His House",
+    "tipo": "Unitario",
+    "tematicas": [
+      "Cine",
+      "Película",
+      "Terror",
+      "Fantasmas",
+      "Sobrenatural"
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Hora de Aventuras",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Fantasía",
+      "animación",
+      "comedia",
+      "aventuras"
+    ]
+  },
+  {
+    "id": 9,
+    "nombre": "Pequeña Tienda de los Horrores",
+    "tipo": "Unitario",
+    "tematicas": [
+      "Fantasía",
+      "Terror",
+      "Musical",
+      "Comedia",
+      "Plantas",
+      "Alienígena",
+      "Ciencia Ficción"
+    ]
+  },
+  {
+    "id": 10,
+    "nombre": "Cookie Clicker",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Videojuego",
+      "Móvil",
+      "Galletas",
+      "Idle",
+      "Humor"
+    ]
+  },
+  {
+    "id": 11,
+    "nombre": "Minecraft",
+    "tipo": "Mundo Extendido",
+    "tematicas": [
+      "Videojuego",
+      "Fantasía",
+      "Infantil"
+    ]
+  },
+  {
+    "id": 12,
+    "nombre": "La momia",
+    "tipo": "Mundo Extendido",
+    "tematicas": [
+      "Terror",
+      "Aventuras",
+      "Clásico",
+      "Egipto",
+      "Momias",
+      "Cine"
+    ]
+  },
+  {
+    "id": 13,
+    "nombre": "Hammer Productions Monsters",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Terror",
+      "Aventuras",
+      "Clásico",
+      "Vampiros",
+      "Monstruos",
+      "Momias",
+      "Cine"
+    ]
+  }
+]
