@@ -4677,5 +4677,19 @@
     "imagen": "https://cdn.cardsrealm.com/images/cartas/fdn-foundations/EN/crop-med/quakestrider-ceratops-110.jpeg?8448",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 315,
+    "titulo": "Testigo ondulada",
+    "universo": "Magic The Gathering",
+    "especie": "Serpiente Voladora",
+    "habitat": "El Ecoverso",
+    "altura": "30 m",
+    "rasgos": "Serpiente azul sin alas que se retuerce en el viento como un estandarte extraño",
+    "descripcion1": "La testigo ondulada habita el Ecoverso, la copia del Multiverso que Jace Beleren construyó para borrar el sufrimiento y las amenazas que juzgó demasiado malvadas. En ese mundo rehecho, esta serpiente vuela sin alas sobre el Arcavios eco, enroscándose en el aire como una bandera viviente que nunca deja de mirar.",
+    "descripcion2": "Su nombre le viene de esa vigilia eterna: es la testigo silenciosa de una realidad fracturada, presente en el cielo mientras abajo la academia de Hexhaven y su torre imposible guardan los planes del Teórico. Cuando necesita atacar, se estira y se afila, cambiando aguante por fuerza en un solo movimiento ondulante.",
+    "imagen": "https://cdn.cardsrealm.com/images/cartas/fra-reality-fracture/EN/crop-med/undulating-witness-45.jpeg?1340",
+    "imagen2": null,
+    "contenido": []
   }
 ]
