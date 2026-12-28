@@ -4551,5 +4551,19 @@
     "imagen": "https://image-service.zaonce.net/eyJidWNrZXQiOiJmcm9udGllci1jbXMiLCJrZXkiOiIyMDIxLTExL2luZG9yYXB0b3JfMjE5MDk4LnBuZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6ODV9LCJ0b0Zvcm1hdCI6IndlYnAiLCJyZXNpemUiOnsiZml0IjoiY29udGFpbiJ9fX0=",
     "imagen2": "https://static.wikia.nocookie.net/jurassic-world-alive/images/0/09/Indoraptor1.png/revision/latest?cb=20180625182101",
     "contenido": []
+  },
+  {
+    "id": 306,
+    "titulo": "Scorpios Rex",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante, Híbrido",
+    "habitat": "Isla Nublar",
+    "altura": "8,5 m",
+    "rasgos": "Escamas negras, ojos rojos, hocico corto, brazos largos con pulgares oponibles y púas venenosas en el cuello y la cola que puede lanzar.",
+    "descripcion1": "El Scorpios Rex, experimento E750, fue creado por el Dr. Henry Wu en 2009 como el primer dinosaurio híbrido de la historia. El resultado fue tan grotesco e inestable mentalmente que Simon Masrani ordenó destruirlo, pero Wu lo mantuvo en secreto en una cámara criogénica. Cuando el parque cayó en 2015, un sobrecalentamiento agrietó la cámara y la criatura escapó, sembrando el caos en Isla Nublar y envenenando a todo lo que se cruzaba con sus púas.",
+    "descripcion2": "Su comportamiento era errático y sádico: mataba por deporte, no por hambre, y solo el fuego parecía hipnotizarlo y calmarlo. Se reprodujo por partenogénesis, y los dos ejemplares acabaron enfrentándose entre sí en el centro de visitantes original, donde murieron aplastados por el derrumbe del edificio.",
+    "imagen": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b83df2a3-3d34-4c7a-a863-a8e70180075d/deplipa-c53014bd-75ef-4b5c-a49a-95cbd51da059.png/v1/fill/w_1280,h_643/jurassic_world_camp_cretaceous_scorpius_render_1_by_tsilvadino_deplipa-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjQzIiwicGF0aCI6Ii9mL2I4M2RmMmEzLTNkMzQtNGM3YS1hODYzLWE4ZTcwMTgwMDc1ZC9kZXBsaXBhLWM1MzAxNGJkLTc1ZWYtNGI1Yy1hNDlhLTk1Y2JkNTFkYTA1OS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.tMhaV3wnEdQkcppC1nk94GDMiuw_wv5YSxognU4Ig1Q",
+    "imagen2": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/fb6a00b4-9cdc-401d-9a61-41fdbe9d09ce/dfnub1h-e977d153-b09e-48e9-b9e2-66e64d83a946.png/v1/fill/w_1280,h_501/the_scorpios_rex_render__by_yessing_dfnub1h-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTAxIiwicGF0aCI6Ii9mL2ZiNmEwMGI0LTljZGMtNDAxZC05YTYxLTQxZmRiZTlkMDljZS9kZm51YjFoLWU5NzdkMTUzLWIwOWUtNDhlOS1iOWUyLTY2ZTY0ZDgzYTk0Ni5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.wubw4rY8zDZmQHzk9INS8eUzn_-xyVxFhWJokhKCT7g",
+    "contenido": []
   }
 ]
