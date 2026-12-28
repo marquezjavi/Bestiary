@@ -4350,5 +4350,23 @@
     "imagen": "https://imgproxy-434926184960.us-central1.run.app/SlVQeHhZUjNpajJqYjVUeEExMzlnMWRPUysxQlVQUVJ1emtidlI4QW50cz0/width:1200/height:1060/gravity:no/enlarge:1/format:webp/quality:80/aHR0cHM6Ly9hc3NldHMuZWNob210Zy5jb20vbWFnaWMvY2FyZHMvY3JvcHBlZC8xNjI2MTUuaHEuanBn",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 294,
+    "titulo": "Scorn",
+    "universo": "Marvel",
+    "especie": "Klyntar (Simbionte)",
+    "habitat": "Tierra",
+    "altura": "X",
+    "rasgos": "Simbionte púrpura y negro nacido dentro de un brazo protésico, con un don único en su especie",
+    "descripcion1": "Scorn es hija de Carnage y hermana de Toxin, pero no nació en un cuerpo: nació en una máquina. Cuando la psiquiatra Tanis Nieves perdió un brazo, le implantaron una prótesis construida con muestras del simbionte Carnage, y dentro de aquel brazo artificial creció su descendencia sin que nadie lo supiera.",
+    "descripcion2": "El nuevo simbionte llegó a unirse brevemente a Shriek, pero huyó de su maldad y regresó con Tanis. De esa unión nació Scorn: la única simbionte capaz de hablar con las máquinas, fusionarse con circuitos y poner la tecnología a su servicio. Su primer acto fue volverse contra su propio padre, obligando a Shriek a usar su grito sónico contra Carnage.",
+    "imagen": "https://cdn.shopify.com/s/files/1/0947/5375/1389/articles/Symbiote_techno.webp?v=1782669291",
+    "imagen2": "https://i0.wp.com/lanoticia.com/wp-content/uploads/2021/10/Scorn.jpg?fit=787%2C544&ssl=1",
+    "contenido": [
+      {
+        "texto": "Años después, corrompida por el despertar de Knull, Tanis se convirtió en sacerdotisa de un culto que buscaba resucitar al dios de los simbiontes, y murió a manos del propio Cletus Kasady. El destino del simbionte Scorn sigue siendo desconocido."
+      }
+    ]
   }
 ]
