@@ -4663,5 +4663,19 @@
     "imagen": "https://www.mtgpics.com/pics/big/as5/009.jpg",
     "imagen2": "https://cdn.cardsrealm.com/images/cartas/tmh2-modern-horizons-2-tokens/en/crop-med/timeless-dragon-token-4.jpeg?7689",
     "contenido": []
+  },
+  {
+    "id": 314,
+    "titulo": "Ceratops pasosísmico",
+    "universo": "Magic The Gathering",
+    "especie": "Dinosaurio",
+    "habitat": "Ixalan",
+    "altura": "8 m",
+    "rasgos": "Ceratopsiano gigantesco de cuernos enormes y una gola ósea que parece una muralla.",
+    "descripcion1": "Vivien Reid, la planeswalker cazadora que ha recorrido medio Multiverso, lo describió mejor que nadie: por primera vez en todos sus viajes había encontrado una criatura a la que solo podía llamar «herbívoro alfa». El ceratops pasosísmico no necesita cazar nada; es tan grande y está tan bien armado que ningún depredador en su sano juicio se le acerca.",
+    "descripcion2": "Su defensa es su tamaño: doce de fuerza bruta en un cuerpo que avanza como una fortaleza viviente, aplastando la vegetación a su paso. No tiene habilidades especiales porque no las necesita; su mera presencia es el argumento.",
+    "imagen": "https://cdn.cardsrealm.com/images/cartas/fdn-foundations/EN/crop-med/quakestrider-ceratops-110.jpeg?8448",
+    "imagen2": null,
+    "contenido": []
   }
 ]
