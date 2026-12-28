@@ -4336,5 +4336,19 @@
         "texto": "Aunque su hocico y sus dientes están hechos para pescar, el Spinosaurus de Isla Sorna caza cualquier presa que se cruce en su territorio, incluidos otros grandes carnívoros. Nada con soltura y puede emboscar desde el río, donde su vela dorsal asomando sobre la superficie es, a veces, el único aviso de que ya es demasiado tarde."
       }
     ]
+  },
+  {
+    "id": 293,
+    "titulo": "Cactarantula",
+    "universo": "Magic The Gathering",
+    "especie": "Araña, Planta",
+    "habitat": "Cruce de truenos, desierto",
+    "altura": "5 metros",
+    "rasgos": "Cuerpo formado por grandes palas verdes de nopal cubiertas de espinas, con ocho patas vegetales largas y espinosas.",
+    "descripcion1": "En los desiertos de Cruce de Truenos, no todo cactus es un cactus. La cactarántula espera inmóvil entre las chumberas, indistinguible de la vegetación, hasta que un viajero se acerca demasiado. Entonces el «cactus» se alza sobre sus patas espinosas y la emboscada ya ha terminado antes de que la presa entienda qué ha pasado.",
+    "descripcion2": "Adaptada a la sequía extrema, almacena agua en sus palas como cualquier cactus, lo que le permite aguardar durante largos periodos sin moverse. Atacarla tampoco es buena idea: sus espinas y su cuerpo fibroso la hacen muy difícil de dañar, y quien lo intenta suele acabar pagándolo.",
+    "imagen": "https://imgproxy-434926184960.us-central1.run.app/SlVQeHhZUjNpajJqYjVUeEExMzlnMWRPUysxQlVQUVJ1emtidlI4QW50cz0/width:1200/height:1060/gravity:no/enlarge:1/format:webp/quality:80/aHR0cHM6Ly9hc3NldHMuZWNob210Zy5jb20vbWFnaWMvY2FyZHMvY3JvcHBlZC8xNjI2MTUuaHEuanBn",
+    "imagen2": null,
+    "contenido": []
   }
 ]
