@@ -35,11 +35,31 @@ function b64DecodeUtf8(b64) {
 }
 
 async function leerJsonRepo(archivo) {
+  // Leemos con la API de GitHub y no con raw.githubusercontent.com:
+  // el CDN de "raw" cachea el JSON unos minutos y la web enseñaba
+  // la lista antigua justo después de guardar una criatura.
+  const api = `https://api.github.com/repos/${BESTIARIO_REPO}/contents/${archivo}?ref=${BESTIARIO_BRANCH}&t=${Date.now()}`;
+  const headers = { Accept: "application/vnd.github.raw+json" };
+  const token = localStorage.getItem("bestiario_github_token");
+  if (token) headers.Authorization = `Bearer ${token.trim()}`;
+  try {
+    const res = await fetchOriginal(api, { headers, cache: "no-store" });
+    if (res.ok) return res.json();
+  } catch (e) { /* si la API falla, probamos la vía antigua */ }
   const url = `https://raw.githubusercontent.com/${BESTIARIO_REPO}/${BESTIARIO_BRANCH}/${archivo}?t=${Date.now()}`;
   const res = await fetchOriginal(url, { cache: "no-store" });
   if (!res.ok) throw new Error("No se pudo leer " + archivo);
   return res.json();
 }
+
+// Al volver atrás, algunos navegadores restauran la página tal cual
+// estaba (sin volver a pedir las criaturas). En las páginas de
+// consulta forzamos una recarga para ver siempre los datos nuevos.
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted && /\/(listado|list_uni|web|index)?\.html$|\/$/.test(location.pathname)) {
+    location.reload();
+  }
+});
 
 // Lee el archivo con su SHA, aplica el cambio y lo guarda con un commit.
 async function modificarJsonRepo(archivo, mensaje, mutador) {
