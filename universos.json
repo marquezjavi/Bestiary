@@ -165,5 +165,16 @@
       "ciencia",
       "ciencia ficción"
     ]
+  },
+  {
+    "id": 15,
+    "nombre": "Lovecraft",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Terror",
+      "monstruos",
+      "dioses",
+      "primigenio"
+    ]
   }
 ]
