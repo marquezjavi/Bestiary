@@ -154,5 +154,16 @@
       "Momias",
       "Cine"
     ]
+  },
+  {
+    "id": 14,
+    "nombre": "Jurassic World",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Dinosaurios",
+      "mutantes",
+      "ciencia",
+      "ciencia ficción"
+    ]
   }
 ]
