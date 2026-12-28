@@ -4454,5 +4454,19 @@
     "imagen": "https://m.media-amazon.com/images/M/MV5BOGFkNDc4ODItYjJkMi00NjFlLWJkZjQtZTEyMzk0OTRlMmMxXkEyXkFqcGc@._V1_QL75_UX388_.jpg",
     "imagen2": "https://i.pinimg.com/736x/94/9c/2a/949c2af20c38c08e0bbf7e8fbef526c2.jpg",
     "contenido": []
+  },
+  {
+    "id": 300,
+    "titulo": "Den Den Mushi",
+    "universo": "One Piece",
+    "especie": "Caracol Transpondedor",
+    "habitat": "Planeta",
+    "altura": "Variable según variante",
+    "rasgos": "Caracol con una concha equipada con auricular y micrófono, capaz de transmitir la voz a distancia imitando la cara y las expresiones de quien habla al otro lado.",
+    "descripcion1": "El Den Den Mushi es la criatura que mantiene comunicado el mundo de One Piece. Estos caracoles se comunican entre sí por ondas telepáticas, y los humanos los han domesticado colocándoles un equipo en la concha para usarlos como teléfonos vivientes. Cuando alguien habla a través de uno, el caracol reproduce su voz y hasta sus gestos y emociones, lo que convierte cada llamada en una pequeña actuación.",
+    "descripcion2": "Existen variantes para casi todo: los Baby Den Den Mushi, pequeños y portátiles pero de alcance corto; los Visual Den Den Mushi, que transmiten imágenes como cámaras; los Den Den Mushi Negros, usados para interceptar llamadas; y el rarísimo Den Den Mushi Dorado, reservado para invocar una Buster Call de la Marina. Sin ellos, ni piratas ni marines podrían coordinar nada en un mundo de islas.",
+    "imagen": "https://media.printables.com/media/prints/840946/images/6475998_2ebddc5c-d772-40cb-8350-a3df2e20e0d0_4d334105-122a-4907-bb36-cc9d2cf27380/thumbs/inside/1280x960/jpg/dendenmushigeneric.webp",
+    "imagen2": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2022/05/One-Piece-Transponder-Snails.jpg?q=49&fit=crop&w=420&h=350&dpr=2",
+    "contenido": []
   }
 ]
