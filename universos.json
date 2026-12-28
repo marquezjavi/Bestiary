@@ -176,5 +176,16 @@
       "dioses",
       "primigenio"
     ]
+  },
+  {
+    "id": 16,
+    "nombre": "Magic The Gathering",
+    "tipo": "Multiversal",
+    "tematicas": [
+      "Fantasía",
+      "Cartas",
+      "Magia",
+      "criaturas"
+    ]
   }
 ]
