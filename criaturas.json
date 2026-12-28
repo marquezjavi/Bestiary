@@ -4579,5 +4579,19 @@
     "imagen": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/bae58b19-3adb-45a5-a03c-2a2830f73337/dknn2qv-5c9aad4f-fd16-4387-9637-c644ad772664.png/v1/fill/w_1280,h_999/distortus_rex_render_png_by_junior3dsymas_dknn2qv-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTk5IiwicGF0aCI6Ii9mL2JhZTU4YjE5LTNhZGItNDVhNS1hMDNjLTJhMjgzMGY3MzMzNy9ka25uMnF2LTVjOWFhZDRmLWZkMTYtNDM4Ny05NjM3LWM2NDRhZDc3MjY2NC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.P8gg3RSZS5yuWhdfrbqhf6fmEI0iUrjCY2G-G4YzhYM",
     "imagen2": "https://i.ytimg.com/vi/6dbF8YGU--4/sddefault.jpg",
     "contenido": []
+  },
+  {
+    "id": 308,
+    "titulo": "Mutadon",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante, Híbrido",
+    "habitat": "Isla Saint-Hubert",
+    "altura": "4 m",
+    "rasgos": "Depredador bípedo con alas membranosas de pterosaurio, cráneo con pico, la garra asesina del velociraptor y piel fina y translúcida.",
+    "descripcion1": "Los Mutadon fueron creados en los laboratorios de Saint-Hubert uniendo la agilidad y la astucia del Velociraptor con la capacidad aérea de un pterosaurio. Como el Distortus Rex, fueron considerados demasiado inestables para exhibirlos en Jurassic World y quedaron abandonados en la isla cuando la instalación cayó.",
+    "descripcion2": "Actúan como cazadores en manada: persiguen a sus presas a la carrera y usan las alas para planear, cambiar de dirección y atacar desde arriba. Su superioridad quedó clara cuando uno de ellos mató a un velociraptor clásico sin esfuerzo: en Saint-Hubert, el raptor ya no es el cazador más temido de su tamaño.",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbKSSmHpKE_O82aQevxQbGP_57Qok-NfhJRLGrOa2VGwxTFzhn-ICQLPU&s=10",
+    "imagen2": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwbes0Gr596bf3Lyl4CwSnXUZjfVTenj9rxQBT4AFRGe2nS7fh10HsfuY&s=10",
+    "contenido": []
   }
 ]
