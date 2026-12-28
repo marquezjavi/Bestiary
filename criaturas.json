@@ -4607,5 +4607,19 @@
     "imagen": "https://images.squarespace-cdn.com/content/v1/5b64bacb96d4555e015f35f9/1534032262629-2FA4QZMRTM6CWSFD83V8/Chase+Stone_Ghalta.jpg?format=1500w",
     "imagen2": "https://www.cardtrader.com/uploads/blueprints/image/308561/show_art-series-ghalta-primal-hunger-foundations-art-series.jpg",
     "contenido": []
+  },
+  {
+    "id": 310,
+    "titulo": "El Dios Escarabajo",
+    "universo": "Magic The Gathering",
+    "especie": "Deidad",
+    "habitat": "Amonkhet",
+    "altura": "50 m",
+    "rasgos": "Coleóptero titánico de caparazón azul y negro que camina sobre patas de insecto, con el cuerpo cubierto de escarabajos menores.",
+    "descripcion1": "Amonkhet tuvo ocho dioses, pero Nicol Bolas borró el nombre y la memoria de tres de ellos y los corrompió para convertirlos en sus armas. El Dios Escarabajo fue uno de esos tres dioses perdidos: durante la Hora de la Devastación descendió sobre Naktamun al frente de una plaga de escarabajos y levantó a los muertos de la ciudad como zombis a su servicio, cosechando así el ejército de Eternos que Bolas usaría después en Ravnica.",
+    "descripcion2": "Ni siquiera la muerte lo detiene del todo: si cae, regresa a la mano de su amo al poco tiempo, listo para volver a alzarse. Tras la caída de Bolas, los dioses corruptos quedaron como la cicatriz más visible de lo que el dragón anciano hizo con Amonkhet.",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj0E9UwzqacO4pWLLcZtvObcsqhkAw66o7KaIsUx2AnjaZ0aQ6RrLtA40&s=10",
+    "imagen2": "https://www.originalmagicart.store/cdn/shop/products/The_Scarab_God_PRINT_1200x.jpg?v=1603683200",
+    "contenido": []
   }
 ]
