@@ -4386,5 +4386,23 @@
         "texto": "Con Gulo se completa el set de los nueve animales raros de la Semana de la Moda de Kyrat, junto al Karkadann, el Dragón de Agua Negra, Tenzin, el Tigre Celestial, el Leopardo Sombrío, el Diablo Loco, el Oso Fantasma y Piel Gruesa."
       }
     ]
+  },
+  {
+    "id": 296,
+    "titulo": "Revientapechos",
+    "universo": "AVP Universe",
+    "especie": "Xenomorfo",
+    "habitat": "Interior del huésped",
+    "altura": "0,3",
+    "rasgos": "Larva pálida y serpentina con una mandíbula diminuta llena de dientes metálicos. Pequeña, rápida y nacida para huir y crecer.",
+    "descripcion1": "El Revientapechos es la fase juvenil del xenomorfo y la más infame de su ciclo de vida. Tras ser implantado por un Abrazacaras, el embrión crece dentro del pecho de su huésped, alimentándose de él y tomando rasgos de su ADN, hasta que está listo para nacer de la única forma que conoce: atravesando la caja torácica desde dentro.",
+    "descripcion2": "Nada más salir, la criatura huye a esconderse en conductos y sombras. En cuestión de horas muda su piel, crece sin parar y se convierte en el xenomorfo adulto que todos temen. Ver un Revientapechos es saber dos cosas: que alguien acaba de morir y que algo mucho peor está a punto de crecer.",
+    "imagen": "https://i.pinimg.com/736x/24/d7/f9/24d7f9b146962c3346227efa6895c9f6.jpg",
+    "imagen2": null,
+    "contenido": [
+      {
+        "texto": "Con él, el ciclo de vida del xenomorfo queda cerrado en el bestiario: del Abrazacaras al Revientapechos, y de ahí al Dron, el Guerrero, el Corredor, el Pretoriano y la Reina."
+      }
+    ]
   }
 ]
