@@ -4621,5 +4621,19 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj0E9UwzqacO4pWLLcZtvObcsqhkAw66o7KaIsUx2AnjaZ0aQ6RrLtA40&s=10",
     "imagen2": "https://www.originalmagicart.store/cdn/shop/products/The_Scarab_God_PRINT_1200x.jpg?v=1603683200",
     "contenido": []
+  },
+  {
+    "id": 311,
+    "titulo": "Koma, el Devoramundos",
+    "universo": "Magic The Gathering",
+    "especie": "Serpiente Marina",
+    "habitat": "Kaldheim",
+    "altura": "X",
+    "rasgos": "Serpiente marina de escamas verdes y azules tan inmensa que sus anillos rodean montañas.",
+    "descripcion1": "Koma es una de las serpientes cósmicas de Kaldheim, criaturas tan antiguas y enormes que los propios dioses lo encadenaron en las profundidades, temerosos de que su apetito creciera hasta tragarse el Árbol del Mundo y todo lo que sostiene. Hay quien lo llama monstruo y quien lo llama dios, pero todo el que lo ha contemplado ha conocido su poder.",
+    "descripcion2": "Su cuerpo es un laberinto de anillos vivientes: cada vez que golpea, nuevas espirales de su propia carne se desprenden y luchan como serpientes independientes. Ni la magia de negación puede detener su llegada, y quien intente alcanzarlo con un hechizo pagará un precio altísimo solo por intentarlo.",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5fM7G5su_p-Pig0oKgSKQObZTJQgCHf5Ye9-4v_d99NWD7NojGPw84MP9&s=10",
+    "imagen2": "https://cards.scryfall.io/art_crop/front/8/8/8889e1ca-eec1-408b-b11e-98cc0a357a97.jpg?1783909019",
+    "contenido": []
   }
 ]
