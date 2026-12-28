@@ -4537,5 +4537,19 @@
         "texto": "Es, en efecto, el animal más grande y peligroso que InGen llegó a exhibir."
       }
     ]
+  },
+  {
+    "id": 305,
+    "titulo": "Indoraptor",
+    "universo": "Jurassic World",
+    "especie": "Dinosaurio, Mutante, Híbrido",
+    "habitat": "Laboratorio",
+    "altura": "3,1 m",
+    "rasgos": "Híbrido negro , con una franja amarilla en el lomo, garras enormes en brazos y pies, y una inteligencia depredadora heredada del velociraptor.",
+    "descripcion1": "El Indoraptor fue la evolución del concepto Indominus: el Dr. Henry Wu tomó el genoma del Indominus Rex y lo reforzó con más ADN de Velociraptor para crear un depredador más pequeño, más ágil y, en teoría, controlable. El prototipo, sin embargo, carecía del ADN de Blue que debía darle empatía y capacidad de vínculo, así que era inestable y no condicionable: un arma que nadie podía apuntar con seguridad.",
+    "descripcion2": "Aun así, Eli Mills lo subastó como prototipo en la mansión Lockwood, y el animal escapó durante la venta. Cazó a los humanos por los tejados y pasillos de la mansión como un monstruo de película de terror, hasta que Blue lo enfrentó y lo hizo caer sobre los cuernos de un cráneo de Agujaceratops, donde murió empalado.",
+    "imagen": "https://image-service.zaonce.net/eyJidWNrZXQiOiJmcm9udGllci1jbXMiLCJrZXkiOiIyMDIxLTExL2luZG9yYXB0b3JfMjE5MDk4LnBuZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6ODV9LCJ0b0Zvcm1hdCI6IndlYnAiLCJyZXNpemUiOnsiZml0IjoiY29udGFpbiJ9fX0=",
+    "imagen2": "https://static.wikia.nocookie.net/jurassic-world-alive/images/0/09/Indoraptor1.png/revision/latest?cb=20180625182101",
+    "contenido": []
   }
 ]
