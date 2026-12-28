@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bestiario Fantástico</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" href="img/draco.ico" type="image/x-icon">
+  <style>
+    body {
+      background-color: #f3efe2;
+      font-family: 'IM Fell English', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      position: relative;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+      max-width: 600px;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-family: 'Reenie Beanie', cursive;
+    }
+
+    .botones {
+      display: flex;
+      gap: 2rem;
+    }
+
+    a {
+      background-color: #8b5e3c;
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      transition: background-color 0.3s;
+    }
+
+    a:hover {
+      background-color: #6c432a;
+    }
+
+    .boton-derecha {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  color: #8b5e3c;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.boton-derecha:hover {
+  color: #000000;
+  background-color:transparent;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Bestiario</h1>
+  <p>Un cuaderno de campo donde habitan las criaturas más insólitas, recopiladas a lo largo de múltiples universos.</p>
+  <div class="botones">
+    <a href="listado.html">📜 Ver Criaturas</a>
+    <a href="list_uni.html">🌍 Ver Universos</a>
+    <a href="add.html">➕ Añadir Nueva</a>
+     <a href="#" id="btnAleatorio">Criatura aleatoria</a>
+  </div>
+
+<a href="web.html" class="boton-derecha" title="Entrar al bestiario">→</a>
+</body>
+<script>
+  document.getElementById('btnAleatorio').addEventListener('click', async (e) => {
+    e.preventDefault();
+    
+    try {
+      const res = await fetch('/api/criaturas');
+      if (!res.ok) throw new Error('Error al obtener criaturas');
+      
+      const criaturas = await res.json();
+      if (criaturas.length === 0) return alert('No hay criaturas');
+
+      const aleatoria = criaturas[Math.floor(Math.random() * criaturas.length)];
+      
+      // Redirigir a la página de la criatura
+      window.location.href = `web.html?id=${aleatoria.id}`;
+    } catch (err) {
+      console.error(err);
+      alert('Error al obtener criatura aleatoria');
+    }
+  });
+</script>
+
+</html>

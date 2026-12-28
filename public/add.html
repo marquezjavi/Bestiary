@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Añadir Criatura - Cuaderno de Campo</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" href="img/draco.ico" type="image/x-icon">
+  <!-- 👇 Añade esto en tu <head> o antes de cerrar </body> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #a68c6d url('https://www.transparenttextures.com/patterns/old-map.png');
+      font-family: 'IM Fell English', serif;
+      color: #3e2f1c;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h2 {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 3em;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      background: #fdf5e6;
+      padding: 20px 30px;
+      border: 10px solid #5a3e1b;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: 'IM Fell English', serif;
+      font-size: 1.1em;
+      padding: 8px 10px;
+      margin-bottom: 15px;
+      border: 2px solid #5a3e1b;
+      border-radius: 4px;
+      box-sizing: border-box;
+      background: #fff8e1;
+      color: #3e2f1c;
+    }
+
+    #universo_list {
+      width: 100%;
+      font-family: 'IM Fell English', serif;
+      font-size: 1.1em;
+      padding: 8px 10px;
+      margin-bottom: 15px;
+      border: 2px solid #5a3e1b;
+      border-radius: 4px;
+      box-sizing: border-box;
+      background: #fff8e1;
+      color: #3e2f1c;
+    }
+
+    #universo_list select {
+      width: 75%;
+      appearance: none;
+      /* quita el estilo por defecto en algunos navegadores */
+      background: #ecdca7;
+      padding: 10px 40px 10px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-size: 12px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      background-color: #5a3e1b;
+      color: #fff3e0;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.3em;
+      cursor: pointer;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #4b3621;
+    }
+
+    pre {
+      background: #fff8e1;
+      border: 2px solid #5a3e1b;
+      padding: 15px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1em;
+      border-radius: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .nav-button {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background-color: #5a3e1b;
+      padding: 10px 15px;
+      border-radius: 6px;
+      box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-button a {
+      color: #fff3e0;
+      text-decoration: none;
+      font-family: 'IM Fell English', serif;
+      font-weight: bold;
+    }
+
+    .nav-button a:hover {
+      text-decoration: underline;
+    }
+
+    .nav-button.left {
+      left: 15px;
+      right: auto;
+      /* para que no se superponga con el derecho */
+    }
+
+    .nav-button.mid {
+      top: 75px;
+      left: 15px;
+      right: auto;
+      /* para que no se superponga con el derecho */
+    }
+
+    #agregar-seccion {
+      margin-bottom: 10px;
+    }
+
+    /* === Personalizar Choices.js para que se vea igual que tus inputs === */
+
+    .choices {
+      display: inline-block !important;
+      /* antes estaba block */
+      width: 85% !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      vertical-align: middle !important;
+    }
+
+    .choices__inner {
+      background: #fff8e1 !important;
+      border: 2px solid #5a3e1b !important;
+      border-radius: 4px !important;
+      color: #3e2f1c !important;
+      height: 40px !important;
+      /* 👈 igualamos altura a tus inputs */
+      line-height: 1.4em !important;
+      display: flex;
+      align-items: center;
+      /* centra texto verticalmente */
+      padding: 0 10px !important;
+      /* menos padding arriba/abajo */
+      box-sizing: border-box !important;
+      width: 100% !important;
+    }
+
+    .choices__list--dropdown,
+    .choices__list[aria-expanded] {
+      background: #fff8e1 !important;
+      border: 2px solid #5a3e1b !important;
+      border-radius: 4px !important;
+    }
+
+    .choices__item {
+      color: #3e2f1c !important;
+      font-family: 'IM Fell English', serif !important;
+    }
+
+    .choices__item--selectable.is-highlighted {
+      background: #ecdca7 !important;
+      color: #3e2f1c !important;
+    }
+
+    .choices__input {
+      background: #fff8e1 !important;
+      border: none !important;
+      font-family: 'IM Fell English', serif !important;
+      font-size: 1em !important;
+      padding: 0px !important;
+      color: #3e2f1c !important;
+
+      width: 100% !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+    }
+  </style>
+
+
+</head>
+
+<body>
+
+  <h2>Añadir nueva criatura</h2>
+  <form id="formulario">
+    <input type="text" id="titulo" placeholder="Título" required />
+    <div id="universo_list">
+      <label for="universoSelect">Universo:</label>
+      <select id="universoSelect" name="universo" required>
+        <option value="">Selecciona un universo</option>
+      </select>
+    </div>
+    <input type="text" id="especie" placeholder="Especie" required />
+    <input type="text" id="habitat" placeholder="Hábitat" required />
+    <input type="text" id="altura" placeholder="Altura" required />
+    <input type="text" id="rasgos" placeholder="Rasgos" required />
+    <textarea id="descripcion1" placeholder="Descripción 1" required></textarea>
+    <textarea id="descripcion2" placeholder="Descripción 2" required></textarea>
+    <input type="text" id="imagen" placeholder="URL de la imagen principal" required />
+    <input type="text" id="imagen2" placeholder="URL de la imagen secundaria (opcional)" />
+
+    <h3>Contenido adicional</h3>
+    <div id="secciones-dinamicas"></div>
+    <button type="button" id="agregar-seccion">➕ Añadir sección</button>
+
+    <button type="submit">Añadir Criatura</button>
+  </form>
+  <div class="nav-button">
+    <a href="web.html">Volver al Bestiario</a>
+  </div>
+  <div class="nav-button left">
+    <a href="listado.html">Índice</a>
+  </div>
+  <div class="nav-button mid">
+    <a href="addverse.html">Crear Universo</a>
+  </div>
+  <div style="text-align:center; margin: 20px 0;">
+    <button id="toggleModo">Cambiar a modo JSON</button>
+  </div>
+
+  <!-- Modo JSON oculto por defecto -->
+  <div id="modoJSON" style="display:none;">
+    <h3>Introduce criaturas en formato JSON</h3>
+    <textarea id="jsonInput" rows="12" placeholder='Pegue aquí uno o varios objetos JSON...'></textarea>
+    <button id="enviarJson">Enviar JSON</button>
+
+    <h4 style="margin-top: 20px;">Plantilla de ejemplo:</h4>
+    <pre>{
+  "titulo": "Hidra del Pantano",
+  "universo": "Mundos Sumergidos",
+  "especie": "Bestia",
+  "habitat": "Pantanos del sur",
+  "altura": "3 metros",
+  "rasgos": "Múltiples cabezas, regeneración",
+  "descripcion1": "Una criatura peligrosa de varios cráneos.",
+  "descripcion2": "Ataca sin previo aviso desde aguas turbias.",
+  "imagen": "https://...",
+  "imagen2": null
+}</pre>
+  </div>
+
+  <script src="imagenes.js"></script>
+  <script src="add.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title id="title">Cuaderno de Campo - Bestiario</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+   <link rel="icon" href="img/draco.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="contenedor-principal">
+  <div class="nav-button">
+    <a href="add.html">Añadir Criatura</a>
+  </div>
+  <div class="nav-button right">
+    <a id="editar-btn" href="#">Editar</a>
+  </div>
+  <div class="nav-button left">
+  <a href="listado.html">Índice</a>
+</div>
+ <div class="nav-button mid">
+    <a href="index.html">Inicio</a>
+  </div>
+  <div class="cuaderno">
+    <div class="lomo"></div>
+    
+    <div class="pagina izquierda" id="pagina-izquierda">
+      <div class="titulo" id="titulo"></div>
+      <div class="datos" id="datos"></div>
+      <div class="descripcion  " id="descripcion1"></div>
+      <div class="imagen imagen2" id="imagen2"></div>
+    </div>
+
+    <div class="pagina">
+      <div class="imagen" id="imagen"></div>
+      <div class="descripcion" id="descripcion2"></div>
+      
+    </div>
+  </div>
+  
+  <div class="navegacion">
+    <button id="prev">←</button>
+    <button id="next">→</button>
+  </div>
+<div class="portada" id="portada-universo" style="display:none; flex-direction: column; align-items: center; justify-content: center;">
+  <div class="marco-portada">
+    <h2 id="titulo-universo"></h2>
+  </div>
+</div>
+
+</div>
+  <script src="script.js"></script>
+
+</body>
+</html>

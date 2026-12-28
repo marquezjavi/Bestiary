@@ -1,0 +1,80 @@
+
+
+Definir tipo  de ente. Criatura, dios,...
+
+Pueden ser de mas de una, luego se filtrara solo para que el bestiario enseñe en criaturas, a las de ese tipo.
+Falta incide para el tipo de criatura.
+en principio estara el indice general, que tendra por separacion los universos. 
+luego habra otro por el tipo de ente. Se separaran por tipos de ente y al hacer click en uno, llevara al indice general pero solo con entes de ese tipo.
+
+Añadir una opcion en el filtro general, como el alternar vista, para uan vista por especie. Se busca en criaturas.json todas las especies, si una tiene mas de una separa por coma, contara como dos.
+Luego se representan en el indice por bloques y se incluyen las criaturas de dicha especie. Las criaturas pueden aparecer mas de una vez si tienen dos especies o mas.
+los tipos pueden ser dios, criatura, IA... Pero pueden mezlcarse
+Zeus de la mitologia griega o zenosama de DB es dios pero no criatura. En cambio Knull o Chtulu si entra en ambas.
+ Los universos se conectan con las criaturas por id.
+ 
+node server.js
+Actual:  hora de aventuras , la momia
+listas de bestiario:
+The witcher 3
+lost planet 2 jefes
+red dead redeptiom Zombis ( criaturas miticas)
+Horizon 
+the last of us
+metroid prime
+vampiros (libros y pelis)
+it
+otros monstruos clasicos del terror
+criptozoología
+criaturas mitologicas, japonesas,griega y nordica
+https://www.youtube.com/watch?v=f-0G2NkPH_k&t=767s&ab_channel=Memovision
+Terraria (priorizar jefes)
+Isaac
+castle crashers jefes
+dredge
+Resident Evil
+alien
+princesa mononoke y chihiro
+five night and freddy
+laberinto del fauno
+godzilla, ver otras pelis y monsterverse
+Avatar airbender
+alien de NOPE
+caballero verde
+un lugar tranquilo
+humo de lost
+krampus
+the thing
+peliculas de la momia
+dragones como ententrenar
+dinosaurios principales jurassic park world
+Jane dou auptosia
+villano Sinners
+the host
+megalodon
+demonio smile
+vampiro misa media noche
+madre coraline
+el hombre del saco javier botet (mirar buenas imagenes)
+expediente warren y anabelle
+lovecraft
+it follows
+sinister
+el ritual
+babadook
+bruja de blair (ver como)
+the crudge
+niña medeiros
+life peliculas
+cloverfield
+la niebla
+mama pelicula
+
+
+AMPLIAR
+GOD OF WAR
+FINAL FANTASY
+kingdom hearts
+star wars
+señor de los anillos
+harry potter

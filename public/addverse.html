@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Añadir Universo - Cuaderno de Campo</title>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" href="img/draco.ico" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #a68c6d url('https://www.transparenttextures.com/patterns/old-map.png');
+            font-family: 'IM Fell English', serif;
+            color: #3e2f1c;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h2 {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            background: #fdf5e6;
+            padding: 20px 30px;
+            border: 10px solid #5a3e1b;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            font-family: 'IM Fell English', serif;
+            font-size: 1.1em;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 2px solid #5a3e1b;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background: #fff8e1;
+            color: #3e2f1c;
+        }
+
+        select {
+            appearance: none;
+            background: #ecdca7;
+            padding-right: 30px;
+        }
+
+        button {
+            background-color: #5a3e1b;
+            color: #fff3e0;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.3em;
+            cursor: pointer;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #4b3621;
+        }
+
+        .nav-button {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background-color: #5a3e1b;
+            padding: 10px 15px;
+            border-radius: 6px;
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button a {
+            color: #fff3e0;
+            text-decoration: none;
+            font-family: 'IM Fell English', serif;
+            font-weight: bold;
+        }
+
+        .nav-button a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-button.left {
+            left: 15px;
+            right: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Añadir nuevo universo</h2>
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre" required />
+
+        <label for="tipoSelect">Tipo:</label>
+        <select id="tipoSelect" required>
+            <option value="">Selecciona un tipo</option>
+            <option value="Planetal" title="Abarca un solo mundo, lugar o planeta">Planetal</option>
+            <option value="Mundo Extendido" title="Abarca un solo mundo o planeta, pero puede tener algun lugar más físico o astral dentro del mismo mundo, como un inferno, Luna, Cielo...">Mundo Extendido </option>
+            <option value="Universal" title="Abarca más de un mundo, planetas y/o universo completo">Universal</option>
+            <option value="Multiversal" title="Abarca más de un universo completo, universos paralelos, lineas temporales o dimensiones externas">Multiversal</option>
+            <option value="Unitario" title="Universo que solo sirve para incluir una criatura, puede tener caracteristicas de los otros universos (Ej: Pelicula)">Unitario</option>
+        </select>
+        <input type="text" id="tematicas" placeholder="Temáticas: Fantasía épica, Mitológico, Espacial...">
+        <small>Separa varias temáticas con comas</small>
+        <br><br>
+
+        <button type="submit">Añadir Universo</button>
+    </form>
+
+    <div class="nav-button">
+        <a href="web.html">Volver al Bestiario</a>
+    </div>
+    <div class="nav-button left">
+        <a href="add.html">Crear Criatura</a>
+    </div>
+    <script src="addverse.js"></script>
+
+</body>
+
+</html>
