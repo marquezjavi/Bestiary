@@ -4593,5 +4593,19 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbKSSmHpKE_O82aQevxQbGP_57Qok-NfhJRLGrOa2VGwxTFzhn-ICQLPU&s=10",
     "imagen2": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwbes0Gr596bf3Lyl4CwSnXUZjfVTenj9rxQBT4AFRGe2nS7fh10HsfuY&s=10",
     "contenido": []
+  },
+  {
+    "id": 309,
+    "titulo": "Ghalta, el Hambre Primigenia",
+    "universo": "Magic The Gathering",
+    "especie": "Dinosaurio Anciano",
+    "habitat": "Ixalan",
+    "altura": "12 m",
+    "rasgos": "Tiranosaurio colosal de escamas verdes y plumaje dorado, uno de los seis dinosaurios ancianos de Ixalan. Es la manifestación del maná verde y del hambre devoradora de la naturaleza",
+    "descripcion1": "Ghalta es tan antigua que Huatli, la guerrera poeta del Imperio del Sol, decía que quizá tiene la misma edad que el propio Ixalan. Durmió durante siglos en éxtasis bajo Orazca, la ciudad dorada perdida, junto a los demás dinosaurios ancianos, y despertó cuando la ciudad fue redescubierta y abierta. Cada anciano encarna un aspecto de la magia de la tierra, y a Ghalta le tocó el hambre: todo lo que se cruza en su camino acaba devorado o aplastado.",
+    "descripcion2": "Cuando Nueva Phyrexia invadió el Multiverso, Huatli la convocó para defender Ixalan. Ghalta cargó contra los colosos pirexianos, partió a uno por la mitad de un mordisco y abrió paso a las legiones vampíricas de Mavren Fein, que avanzaron tras ella. Desde entonces es considerada la gran protectora de los dinosaurios del continente.",
+    "imagen": "https://images.squarespace-cdn.com/content/v1/5b64bacb96d4555e015f35f9/1534032262629-2FA4QZMRTM6CWSFD83V8/Chase+Stone_Ghalta.jpg?format=1500w",
+    "imagen2": "https://www.cardtrader.com/uploads/blueprints/image/308561/show_art-series-ghalta-primal-hunger-foundations-art-series.jpg",
+    "contenido": []
   }
 ]
