@@ -4711,14 +4711,14 @@
     "id": 317,
     "titulo": "Pigmeos momificados",
     "universo": "La momia",
-    "especie": "Pigmeo, momia, No-Muerto",
+    "especie": "Pigmeo, Momia, No-Muerto",
     "habitat": "La selva del oasis de Ahm Shere, Egipto",
     "altura": "0,6 m",
     "rasgos": "Momias diminutas y resecas, de ojos brillantes y dientes afilados, que cazan en manada con cerbatanas y cuchillos.",
     "descripcion1": "Los pigmeos son los guardianes salvajes del oasis de Ahm Shere, el lugar maldito donde duerme el Rey Escorpión. Nadie sabe quiénes fueron en vida: solo que sus cuerpos momificados siguen patrullando la selva que rodea la pirámide dorada, siglos después de su muerte, y que atacan a todo el que se adentra en su territorio.",
     "descripcion2": "En 1933 emboscaron a la vez a los O'Connell y a la secta que había resucitado a Imhotep. Rick rescató a Alex en medio del caos y Ardeth Bay mató a Lock-Nah, pero los pigmeos masacraron a casi toda la secta: solo escaparon Hafez, Imhotep y Anck-su-namun.",
     "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798546504806_1000116455.jpg",
-    "imagen2": null,
+    "imagen2": "",
     "contenido": []
   }
 ]
