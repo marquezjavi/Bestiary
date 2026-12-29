@@ -4720,5 +4720,24 @@
     "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798546504806_1000116455.jpg",
     "imagen2": "",
     "contenido": []
+  },
+  {
+    "id": 318,
+    "titulo": "Emperador Han",
+    "universo": "La momia",
+    "especie": "Momia, Alma Maldita, No-Muerto, Cambia formas, Terracota",
+    "habitat": "Xi'an, China; Shangri-La, en el Himalaya",
+    "altura": "1,7 humano /  15 m dragón",
+    "rasgos": "Híbrido transgénico de piel pálida, casi blanca, con escamas gruesas, púas óseas en el cuello y el lomo, pequeños cuernos sobre los ojos y brazos largos terminados en grandes garras curvas.",
+    "descripcion1": "Han fue un tirano que construyó la Gran Muralla enterrando en ella a sus enemigos muertos y que, obsesionado con no morir, mandó buscar el secreto de la inmortalidad. La hechicera Zi Yuan fingió concedérsela, pero el hechizo que recitó fue una maldición: el emperador y sus diez mil guerreros quedaron convertidos en terracota, en muerte aparente, durante más de dos mil años.",
+    "descripcion2": "En 1947, Alex O'Connell desenterró su tumba y el general Yang, que quería usarlo para restaurar la grandeza de China, lo despertó con el líquido del Ojo de Shangri-La. Aún atrapado en su cuerpo de barro, Han persiguió a los O'Connell hasta el Himalaya, se bañó en el estanque de la vida eterna y renació como un ser capaz de adoptar la forma de un dragón de tres cabezas. Voló de vuelta a su tumba, despertó a su ejército de terracota y se dispuso a cruzar la Gran Muralla para conquistar el mundo, hasta que Rick y Alex lo mataron con la daga maldita de Zi Yuan en el corazón.",
+    "imagen": "https://image-service.zaonce.net/eyJidWNrZXQiOiJmcm9udGllci1jbXMiLCJrZXkiOiIyMDIxLTExL2luZG9taW51c3JleF8yOTk3NjIucG5nIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo4NX0sInRvRm9ybWF0Ijoid2VicCIsInJlc2l6ZSI6eyJmaXQiOiJjb250YWluIn19fQ==",
+    "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798547434903_1000116452.jpg",
+    "contenido": [
+      {
+        "texto": "Primer emperador de China en la ficción de la saga, señor de la guerra que unificó los reinos y dominó los seis elementos: agua, aire, fuego, tierra, madera y metal.",
+        "imagen": "https://m.media-amazon.com/images/M/MV5BNzhlMDRlOWUtNjBhZS00NGJhLWFkMzMtOWQzMzNkYjQzM2UyXkEyXkFqcGc@._V1_.jpg"
+      }
+    ]
   }
 ]
