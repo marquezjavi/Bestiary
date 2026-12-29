@@ -4785,5 +4785,23 @@
     "imagen": "https://i.ytimg.com/vi/o3kdv653lxU/maxresdefault.jpg",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 322,
+    "titulo": "Ojo de Cthulhu",
+    "universo": "Terraria",
+    "especie": "Ojo gigante",
+    "habitat": "Superficie de noche",
+    "altura": "2 - 3 metros",
+    "rasgos": "Un ojo flotante enorme, con venas, iris azul y una estela de nervios colgando. En su primera fase carga contra el jugador y suelta pequeños ojos sirvientes; al perder la mitad de la vida, la pupila se rasga y se convierte en una boca llena de colmillos que embiste sin parar.",
+    "descripcion1": "El Ojo de Cthulhu es el primer gran jefe de Terraria y la carta de presentación de su horror cósmico. Puede aparecer por su cuenta en una noche cualquiera cuando el jugador ya tiene algo de equipo, o invocarse a propósito con un Ojo de aspecto sospechoso, un objeto que se encuentra en cofres o se fabrica en un altar demoníaco o carmesí.",
+    "descripcion2": "En combate alterna cargas rápidas con la invocación de Sirvientes de Cthulhu, ojos en miniatura que acosan al jugador. En su segunda fase pierde la pupila y gana una mandíbula dentada, volviéndose mucho más agresivo. Al derrotarlo suelta mineral de demonita o carmesí, semillas de corrupción o carmesí y, en modo Experto, el Escudo de Cthulhu, que permite embestir.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798550510291_1000116462.jpg",
+    "imagen2": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxzSLMAx3Ybf00fJabi-ntOhbCveEFgO59fthTawk57w&s=10",
+    "contenido": [
+      {
+        "texto": "Es solo una parte de Cthulhu: según el lore del juego, la entidad completa fue desmembrada por los dríadas hace siglos, y sus órganos —el ojo, el cerebro, el esqueleto— vagan por el mundo buscando reunirse. Por eso tantos jefes de Terraria son, en realidad, trozos del mismo dios."
+      }
+    ]
   }
 ]
