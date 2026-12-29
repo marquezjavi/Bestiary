@@ -4691,5 +4691,19 @@
     "imagen": "https://cdn.cardsrealm.com/images/cartas/fra-reality-fracture/EN/crop-med/undulating-witness-45.jpeg?1340",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 316,
+    "titulo": "Guerreros de Anubis",
+    "universo": "La momia",
+    "especie": "Guerreros chacal",
+    "habitat": "Egipto",
+    "altura": "2,4 m",
+    "rasgos": "Gigantes musculosos con cabeza de chacal, piel oscura y garras, armados con lanzas y hachas enormes.",
+    "descripcion1": "Tres mil años antes de los O'Connell, el Rey Escorpión Mathayus estaba a punto de morir en el desierto tras perder a su ejército. Desesperado, vendió su alma a Anubis, dios de los muertos, a cambio de un ejército invencible y la fuerza para conquistar Egipto. Anubis aceptó: de la arena se alzaron los Guerreros de Anubis, una legión de gigantes con cabeza de chacal que arrasó Tebas en una sola noche.",
+    "descripcion2": "Cumplido el trato, Anubis se cobró su parte: Mathayus quedó condenado a guardar el oasis de Ahm Shere para siempre, y su ejército duerme bajo la arena esperando a quien lo despierte. En 1933, Hafez e Imhotep pretendían usar el brazalete de Anubis para tomar el mando de la legión y conquistar el mundo; fue Ardeth Bay quien descubrió que solo se les puede matar cortándoles la cabeza, y la batalla en el desierto solo terminó cuando Rick mató al Rey Escorpión y el ejército se deshizo en arena.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798546247354_1000116453.jpg",
+    "imagen2": "https://comicvine.gamespot.com/a/uploads/original/11114/111142257/5008793-6222013712-previ.jpg",
+    "contenido": []
   }
 ]
