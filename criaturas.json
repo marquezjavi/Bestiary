@@ -4771,5 +4771,19 @@
     "imagen": "https://i.pinimg.com/736x/d0/b0/5a/d0b05af1b1ab8c0077a58b46aa8d81de.jpg",
     "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798548053641_1000116456.jpg",
     "contenido": []
+  },
+  {
+    "id": 321,
+    "titulo": "Ejército de muertos",
+    "universo": "La momia",
+    "especie": "Momia, No-Muerto",
+    "habitat": "Bajo la gran muralla",
+    "altura": "1,7",
+    "rasgos": "Miles de esqueletos reanimados de los trabajadores y enemigos que el Emperador Han enterró vivos en los cimientos de la Gran Muralla.",
+    "descripcion1": "La Gran Muralla de la película no es solo una fortificación: es una tumba gigantesca. Han la construyó sobre los cuerpos de sus enemigos y de los obreros que murieron levantándola, maldiciendo sus almas para que quedaran atrapadas bajo las piedras. Luchan con armas antiguas y no temen a la muerte, porque ya están muertos.",
+    "descripcion2": "Dos mil años después, cuando el emperador despertó a su legión de terracota, Zi Yuan sacrificó su inmortalidad para romper esa maldición y levantar a los muertos de la Muralla, incluido el general Ming, su amor perdido. El ejército de esqueletos se enfrentó a los guerreros de terracota en la batalla final y contuvo a la legión el tiempo suficiente para que Rick y Alex mataran a Han; con su muerte, los muertos pudieron por fin descansar.",
+    "imagen": "https://i.ytimg.com/vi/o3kdv653lxU/maxresdefault.jpg",
+    "imagen2": null,
+    "contenido": []
   }
 ]
