@@ -4743,5 +4743,19 @@
         "imagen": "https://m.media-amazon.com/images/M/MV5BNzhlMDRlOWUtNjBhZS00NGJhLWFkMzMtOWQzMzNkYjQzM2UyXkEyXkFqcGc@._V1_.jpg"
       }
     ]
+  },
+  {
+    "id": 319,
+    "titulo": "Guerrero de terracota",
+    "universo": "La momia",
+    "especie": "Momia,  No-Muerto, Terracota",
+    "habitat": "La tumba del Emperador Han, cerca de Xi'an, China",
+    "altura": "1,8 m",
+    "rasgos": "Soldados convertidos en estatuas de barro por la maldición de Zi Yuan, cada uno con su rostro, su peinado y su armadura, como los guerreros de terracota reales. Al despertar se mueven como un ejército vivo, pero sus cuerpos de arcilla se agrietan y se deshacen",
+    "descripcion1": "Eran el ejército personal del Emperador Han, y compartieron su destino cuando Zi Yuan lo maldijo: quedaron petrificados en su tumba, en formación de batalla, esperando en silencio durante dos milenios. No son estatuas decorativas como las de Xi'an, sino los soldados originales, conservados en muerte aparente por la maldición.",
+    "descripcion2": "Cuando Han renació en Shangri-La y regresó volando a su tumba, despertó a la legión y la puso en marcha hacia la Gran Muralla. El plan era simple y terrible: al cruzarla, los guerreros recuperarían la vida plena y serían invencibles. La batalla final los enfrentó al ejército de muertos que Zi Yuan levantó de bajo la Muralla, y la legión de terracota se deshizo cuando el emperador murió y la maldición se rompió.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798547962401_1000116454.jpg",
+    "imagen2": null,
+    "contenido": []
   }
 ]
