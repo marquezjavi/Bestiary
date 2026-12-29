@@ -4757,5 +4757,19 @@
     "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798547962401_1000116454.jpg",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 320,
+    "titulo": "Yeti",
+    "universo": "La momia",
+    "especie": "Yeti",
+    "habitat": "El Himalaya",
+    "altura": "2,5 m",
+    "rasgos": "Criaturas enormes y peludas, de pelaje blanco y rasgos entre el oso polar, el leopardo de las nieves y el humano.",
+    "descripcion1": "Los yetis son los guardianes silenciosos del camino a Shangri-La. Fueron ellos quienes salvaron a Zi Yuan cuando, herida por el emperador, huyó al Himalaya hace dos mil años, y desde entonces protegen a la hechicera y a su hija Lin, que puede convocarlos con un grito.",
+    "descripcion2": "Cuando el general Yang y sus soldados atacaron al grupo en las montañas para arrebatarles el Ojo de Shangri-La, Lin llamó a los yetis y tres de ellos bajaron de la ventisca para arrasar con la tropa, lanzando vehículos y soldados ladera abajo. Su intervención dio a los O'Connell el respiro que necesitaban para llegar a Shangri-La, aunque ni ellos pudieron impedir que el emperador siguiera su rastro.",
+    "imagen": "https://i.pinimg.com/736x/d0/b0/5a/d0b05af1b1ab8c0077a58b46aa8d81de.jpg",
+    "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798548053641_1000116456.jpg",
+    "contenido": []
   }
 ]
