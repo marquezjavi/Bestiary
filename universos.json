@@ -198,5 +198,16 @@
       "Monstruos",
       "Crafteo"
     ]
+  },
+  {
+    "id": 18,
+    "nombre": "Castle Crashers",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Fantasía",
+      "Videojuegos",
+      "Animado",
+      "Medieval"
+    ]
   }
 ]
