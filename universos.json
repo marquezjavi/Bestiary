@@ -187,5 +187,16 @@
       "Magia",
       "criaturas"
     ]
+  },
+  {
+    "id": 17,
+    "nombre": "Terraria",
+    "tipo": "Planetal",
+    "tematicas": [
+      "Fantasía",
+      "Videojuegos",
+      "Monstruos",
+      "Crafteo"
+    ]
   }
 ]
