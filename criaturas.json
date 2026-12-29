@@ -4105,7 +4105,7 @@
     "id": 279,
     "titulo": "Imhotep",
     "universo": "La momia",
-    "especie": "Momia, Alma Maldita",
+    "especie": "Momia, Alma Maldita, No-Muerto",
     "habitat": "Egipto Antiguo",
     "altura": "2 metros aprox",
     "rasgos": "Muerto viviente hecho de arena aunque puede elegir apariencia humana",
@@ -4119,7 +4119,8 @@
         "imagen": "https://dl.dropboxusercontent.com/scl/fi/pgl59rn2ch0spc5q7wtfj/1770485308810_2a617d790ec3a034f33121166e49b0da.webp?rlkey=33h9c5khvhv6wkj5evhbxjr68&dl=0"
       },
       {
-        "texto": "mhotep permaneció preso en Hamanaptra durante tres mil años, sellado dentro de su sarcófago, hasta que en 1926, tres buscadores de tesoros: Richard O'Connell, Jonathan Carnahan y Evelyn Carnahan, vinieron a Hamunaptra, con la esperanza de encontrar tesoros. La cámara de Imhotep estaba situada en la base de la estatua de Anubis. Mientras tanto, otro grupo que buscaba el tesoro, incluyendo al Dr. Allen Chamberlain, Bernard Burns, Henderson y David Daniels, se encontró con un compartimiento que contenía el Libro de los Muertos. Sin saberlo, estos cuatro hombres serían asesinados y condenados al sueño eterno por Imhotep si alguna vez volvía de entre los muertos."
+        "texto": "mhotep permaneció preso en Hamanaptra durante tres mil años, sellado dentro de su sarcófago, hasta que en 1926, tres buscadores de tesoros: Richard O'Connell, Jonathan Carnahan y Evelyn Carnahan, vinieron a Hamunaptra, con la esperanza de encontrar tesoros. La cámara de Imhotep estaba situada en la base de la estatua de Anubis. Mientras tanto, otro grupo que buscaba el tesoro, incluyendo al Dr. Allen Chamberlain, Bernard Burns, Henderson y David Daniels, se encontró con un compartimiento que contenía el Libro de los Muertos. Sin saberlo, estos cuatro hombres serían asesinados y condenados al sueño eterno por Imhotep si alguna vez volvía de entre los muertos.",
+        "imagen": ""
       }
     ]
   },
