@@ -4817,5 +4817,19 @@
     "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617140557_1000116459.jpg",
     "imagen2": null,
     "contenido": []
+  },
+  {
+    "id": 324,
+    "titulo": "Señor de la Luna",
+    "universo": "Terraria",
+    "especie": "Entidad cósmica",
+    "habitat": "Invocación",
+    "altura": "30 m",
+    "rasgos": "Un gigante humanoide sin piernas, con tentáculos, ojos en las palmas de las manos y un tercer ojo en la frente.",
+    "descripcion1": "El Señor de la Luna es el jefe final de Terraria. Llega tras derrotar al Cultista lunático y destruir los cuatro pilares celestiales —solar, vórtice, nebulosa y polvo estelar—, que anuncian su llegada con el mensaje «Se acerca una presencia inminente...». También puede invocarse con un Sello celestial fabricado con fragmentos de los pilares.",
+    "descripcion2": "En combate hay que destruir los ojos de sus manos y su frente para exponer su núcleo, esquivando proyectiles, ojos verdaderos y el rayo que atraviesa bloques. Al derrotarlo suelta luminita, el material para las armaduras y herramientas definitivas, y una de las armas finales del juego, como la Miau-mere o la Estrella furiosa. En modo Experto deja la Silla de gravedad, una montura que invierte la gravedad.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617247233_1000116464.jpg",
+    "imagen2": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6eb376f1-9c24-4abd-a927-fae989b3fba9/debjz8s-3aa4fcfb-7f9b-428f-8c93-79a4ae574fe5.png/v1/fill/w_1920,h_1920,q_80,strp/terraria_s_bosses_mayhem_day_31_moon_lord_by_lucianoromanjr_debjz8s-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTkyMCIsInBhdGgiOiIvZi82ZWIzNzZmMS05YzI0LTRhYmQtYTkyNy1mYWU5ODliM2ZiYTkvZGViano4cy0zYWE0ZmNmYi03ZjliLTQyOGYtOGM5My03OWE0YWU1NzRmZTUucG5nIiwid2lkdGgiOiI8PTE5MjAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.mV8eR48Uxs1JJw1VkqwVhhCqvZ8oSbcl-4TvwPziClo",
+    "contenido": []
   }
 ]
