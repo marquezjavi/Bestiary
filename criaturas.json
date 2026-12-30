@@ -4831,5 +4831,19 @@
     "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617247233_1000116464.jpg",
     "imagen2": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6eb376f1-9c24-4abd-a927-fae989b3fba9/debjz8s-3aa4fcfb-7f9b-428f-8c93-79a4ae574fe5.png/v1/fill/w_1920,h_1920,q_80,strp/terraria_s_bosses_mayhem_day_31_moon_lord_by_lucianoromanjr_debjz8s-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTkyMCIsInBhdGgiOiIvZi82ZWIzNzZmMS05YzI0LTRhYmQtYTkyNy1mYWU5ODliM2ZiYTkvZGViano4cy0zYWE0ZmNmYi03ZjliLTQyOGYtOGM5My03OWE0YWU1NzRmZTUucG5nIiwid2lkdGgiOiI8PTE5MjAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.mV8eR48Uxs1JJw1VkqwVhhCqvZ8oSbcl-4TvwPziClo",
     "contenido": []
+  },
+  {
+    "id": 325,
+    "titulo": "Jefe Bárbaro",
+    "universo": "Castle Crashers",
+    "especie": "Bárbaro, Gigante",
+    "habitat": "La fortaleza bárbara",
+    "altura": "5 m",
+    "rasgos": "Un bárbaro colosal con casco de cuernos y un escudo enorme con pinchos a la espalda.  Similar a un orco.",
+    "descripcion1": "Tras rescatar el castillo del asedio y perseguir a los bárbaros hasta su fortaleza, los caballeros se enfrentan a su jefe en la arena del fondo, mientras los bárbaros miran desde las gradas. El Jefe Bárbaro pelea usando su escudo como arma: se da la vuelta y extiende los pinchos, aplasta a quien pille debajo y llama bárbaros sin parar. Cuando su vida baja, bebe una poción y llora si se la quitan.",
+    "descripcion2": "Al derrotarlo, los caballeros recuperan a la primera princesa, la de pelo rojo, y desbloquean el camino hacia el resto del reino. Se gira para pinchar con el escudo, aplasta a los caballeros contra el suelo y bebe pociones para curarse cuando está herido.",
+    "imagen": "https://i.ytimg.com/vi/M1x-O79gZko/maxresdefault.jpg",
+    "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617663438_1000116460.jpg",
+    "contenido": []
   }
 ]
