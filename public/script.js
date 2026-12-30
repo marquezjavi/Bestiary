@@ -77,6 +77,10 @@ if (Array.isArray(criatura.contenido)) {
 
     const bloque = document.createElement('div');
     bloque.classList.add('bloque-extra');
+    // Posición para el orden en móvil (estilos.css): las secciones
+    // extra van tras imagen 2 y en su orden, aunque en escritorio
+    // se repartan entre las dos páginas.
+    bloque.style.setProperty('--orden-extra', index);
 
     if (seccionExtra.texto) {
       const p = document.createElement('p');

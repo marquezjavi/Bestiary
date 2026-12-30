@@ -592,6 +592,30 @@ body.pagina-formulario {
   .pagina { width: 100%; padding: 18px 16px 18px 26px; border-right: none; }
   .izquierda { padding-left: 26px; }
   .imagen2 { padding-left: 0; }
+  /* Ficha en móvil: las dos páginas se «disuelven» (display:contents)
+     y sus piezas se reordenan en una sola columna intercalando
+     descripción e imagen, como se lee en escritorio:
+     título, datos, descripción 1, imagen 1, descripción 2,
+     imagen 2 y secciones extra en su orden. En escritorio no
+     cambia nada: siguen las dos columnas de siempre. */
+  body.pagina-ficha .cuaderno { padding: 18px 16px 18px 26px; }
+  body.pagina-ficha .pagina,
+  body.pagina-ficha .contenido-extra { display: contents; }
+  body.pagina-ficha #titulo { order: 1; }
+  body.pagina-ficha #datos { order: 2; }
+  body.pagina-ficha #descripcion1 { order: 3; }
+  body.pagina-ficha #imagen { order: 4; }
+  body.pagina-ficha #descripcion2 { order: 5; }
+  body.pagina-ficha #imagen2 { order: 6; }
+  /* Cada sección extra lleva su posición en --orden-extra
+     (la pone script.js); el bloque ya intercala texto e imagen. */
+  body.pagina-ficha .bloque-extra {
+    order: calc(10 + var(--orden-extra, 0));
+    margin-top: 15px;
+  }
+  /* Sin descripción o sin imagen, que no quede el hueco. */
+  body.pagina-ficha .descripcion:empty,
+  body.pagina-ficha .imagen:empty { display: none; }
   .titulo { font-size: 2.2em; }
   .datos p, .descripcion { margin-left: 0; margin-right: 0; }
   .bloque-extra { margin-left: 0; }
