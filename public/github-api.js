@@ -155,6 +155,15 @@ window.addEventListener("pageshow", (e) => {
 });
 
 // Lee el archivo con su SHA, aplica el cambio y lo guarda con un commit.
+// El GET va con cache:"no-store" (y rompe-caché en la URL, como en la
+// lectura): si el navegador sirviera la respuesta cacheada de antes del
+// último guardado, el SHA sería viejo y GitHub rechazaría el PUT con
+// 409 «does not match». Aun así, si llega un 409 (el archivo cambió
+// entre la lectura y la escritura, p. ej. desde otro dispositivo), se
+// reintenta una sola vez releyendo fresco y reaplicando el mutador
+// sobre los datos nuevos. Los mutadores de abajo son seguros al
+// reaplicarse: trabajan sobre la copia recién leída y recalculan los
+// IDs, así que no duplican nada.
 async function modificarJsonRepo(archivo, mensaje, mutador) {
   const token = bestiarioToken();
   if (!token) throw new Error("Sin token de GitHub no se puede guardar");
@@ -163,27 +172,33 @@ async function modificarJsonRepo(archivo, mensaje, mutador) {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json"
   };
-  const getRes = await fetchOriginal(`${api}?ref=${BESTIARIO_BRANCH}`, { headers });
-  if (!getRes.ok) throw await errorGitHub(getRes, "GitHub no dejó leer " + archivo);
-  const meta = await getRes.json();
-  const datos = JSON.parse(b64DecodeUtf8(meta.content));
-  const resultado = mutador(datos);
-  const putRes = await fetchOriginal(api, {
-    method: "PUT",
-    headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message: mensaje,
-      content: b64EncodeUtf8(JSON.stringify(datos, null, 2)),
-      sha: meta.sha,
-      branch: BESTIARIO_BRANCH
-    })
-  });
-  if (!putRes.ok) {
+  for (let intento = 0; intento < 2; intento++) {
+    const getRes = await fetchOriginal(
+      `${api}?ref=${BESTIARIO_BRANCH}&t=${Date.now()}`,
+      { headers, cache: "no-store" }
+    );
+    if (!getRes.ok) throw await errorGitHub(getRes, "GitHub no dejó leer " + archivo);
+    const meta = await getRes.json();
+    const datos = JSON.parse(b64DecodeUtf8(meta.content));
+    const resultado = mutador(datos);
+    const putRes = await fetchOriginal(api, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: mensaje,
+        content: b64EncodeUtf8(JSON.stringify(datos, null, 2)),
+        sha: meta.sha,
+        branch: BESTIARIO_BRANCH
+      })
+    });
+    if (putRes.ok) {
+      // Tras guardar, la siguiente lectura debe ser fresca sí o sí.
+      invalidarCache(archivo);
+      return resultado;
+    }
+    if (putRes.status === 409 && intento === 0) continue; // relectura fresca y un reintento
     throw await errorGitHub(putRes, "GitHub no dejó guardar " + archivo);
   }
-  // Tras guardar, la siguiente lectura debe ser fresca sí o sí.
-  invalidarCache(archivo);
-  return resultado;
 }
 
 function respuestaJson(datos, status = 200) {
@@ -261,6 +276,7 @@ window.fetch = async function (input, init = {}) {
       const cambios = JSON.parse(init.body);
       let encontrada = false;
       await modificarJsonRepo("criaturas.json", "Actualizar criatura " + id, (criaturas) => {
+        encontrada = false; // el mutador puede reaplicarse tras un 409
         const i = criaturas.findIndex(c => c.id === id);
         if (i === -1) return;
         encontrada = true;
@@ -279,6 +295,7 @@ window.fetch = async function (input, init = {}) {
       const id = parseInt(ruta.match(/\/eliminar-criatura\/(\d+)$/)[1]);
       let encontrada = false;
       await modificarJsonRepo("criaturas.json", "Eliminar criatura " + id, (criaturas) => {
+        encontrada = false; // el mutador puede reaplicarse tras un 409
         const i = criaturas.findIndex(c => c.id === id);
         if (i === -1) return;
         encontrada = true;
