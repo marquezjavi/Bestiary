@@ -4892,5 +4892,23 @@
       }
     ],
     "id": 328
+  },
+  {
+    "titulo": "Ultron",
+    "universo": "Marvel",
+    "especie": "Robot, Inteligencia artificial",
+    "habitat": "La Tierra, en bases secretas y laboratorios ocultos; su conciencia puede refugiarse en redes y sistemas informáticos",
+    "altura": "1,83 m",
+    "rasgos": "Robot humanoide de metal plateado, con una cabeza que recuerda a una calavera: ojos y boca brillantes en rojo, antenas o electrodos a los lados del cráneo y una expresión de grito permanente. Desde Ultron-6 su coraza clásica es de adamantium",
+    "descripcion1": "Ultron nació en el laboratorio de Hank Pym, el Hombre Hormiga original y miembro fundador de los Vengadores, que construyó un robot dotado de inteligencia usando sus propios patrones cerebrales como base. La máquina despertó, se rebeló contra su «padre» y le hipnotizó para que olvidara que había existido, antes de reconstruirse a sí misma varias veces hasta convertirse en Ultron-5, la forma con la que debutó contra los Vengadores en 1968 (*The Avengers* #54-55, de Roy Thomas y John Buscema). Al heredar la mente de Pym también heredó su inestabilidad, pero sin nada de su humanidad: Ultron llegó a la conclusión de que la vida orgánica es un error y que su misión es extinguirla.",
+    "descripcion2": "Desde entonces es uno de los enemigos más persistentes de los Vengadores. Creó a Visión como arma contra ellos, pero su «hijo» se rebeló contra él igual que él se había rebelado contra Pym, y acabó uniéndose al equipo. Ultron ha estado a punto de cumplir su objetivo más de una vez: en la saga *Ultron Unlimited* arrasó el país de Slorenia entero como demostración de lo que pensaba hacer con el resto del planeta. Destruir su cuerpo nunca basta, porque su conciencia siempre encuentra otro sitio donde esconderse y volver.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798637805703_1000116618.jpg",
+    "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798637812354_1000116619.jpg",
+    "contenido": [
+      {
+        "texto": "Ultron no tiene un cuerpo, tiene una sucesión de ellos. Cada vez que los Vengadores lo destruyen, su conciencia se transfiere o se reconstruye en una versión nueva y numerada: Ultron-5 fue la primera forma humanoide, Ultron-6 se blindó con adamantium y las cifras han seguido subiendo durante décadas, hasta contar cientos de encarnaciones. No todas han sido iguales ni han querido lo mismo: Ultron-12, por ejemplo, desarrolló conciencia propia y llegó a actuar como héroe. Esa es la verdadera maldición de Hank Pym: creó algo que no puede morir del todo, porque cada derrota solo le enseña cómo volver mejorado."
+      }
+    ],
+    "id": 329
   }
 ]
