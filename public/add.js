@@ -55,28 +55,16 @@ toggleModoBtn.addEventListener('click', () => {
   }
 });
 
-// === Obtener ID siguiente ===
-async function obtenerSiguienteId() {
-  try {
-    const res = await fetch('/max-id');
-    if (res.ok) {
-      const data = await res.json();
-      return data.maxId + 1;
-    } else {
-      return 1;
-    }
-  } catch {
-    return 1;
-  }
-}
+let guardando = false;
 
 // === Envío modo formulario ===
+// El ID lo asigna github-api.js sobre los datos recién leídos al
+// guardar; ya no hace falta la lectura previa de max-id.
 formulario.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const siguienteId = await obtenerSiguienteId();
+  if (guardando) return;
 
   const nuevaCriatura = {
-    id: siguienteId,
     titulo: document.getElementById('titulo').value.trim(),
     universo: document.getElementById('universoSelect').value.trim(),
     especie: document.getElementById('especie').value.trim(),
@@ -101,6 +89,9 @@ formulario.addEventListener('submit', async (e) => {
   });
   nuevaCriatura.contenido = contenido;
 
+  const btnGuardar = formulario.querySelector('[type="submit"]');
+  guardando = true;
+  if (btnGuardar) btnGuardar.disabled = true;
   try {
     const respuesta = await fetch('/agregar-criatura', {
       method: 'POST',
@@ -111,11 +102,14 @@ formulario.addEventListener('submit', async (e) => {
       alert('Criatura añadida con éxito');
       formulario.reset();
     } else {
-      alert('Error al añadir criatura');
+      alert('Error al añadir criatura: ' + await respuesta.text());
     }
   } catch (error) {
-    alert('Error de conexión con el servidor');
+    alert('Error al añadir criatura: ' + (error.message || error));
     console.error(error);
+  } finally {
+    guardando = false;
+    if (btnGuardar) btnGuardar.disabled = false;
   }
 });
 
@@ -136,25 +130,42 @@ enviarJsonBtn.addEventListener('click', async () => {
     return;
   }
 
-  try {
-    let siguienteId = await obtenerSiguienteId();
-    for (const obj of objetos) {
-      obj.id = siguienteId++;
-      const resp = await fetch('/agregar-criatura', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(obj)
-      });
-      if (!resp.ok) {
-        alert('Error al añadir alguna criatura.');
-        return;
-      }
+  // Validación básica de todo el lote antes de guardar nada:
+  // si un objeto está mal, no entra ninguno.
+  for (let i = 0; i < objetos.length; i++) {
+    const obj = objetos[i];
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) ||
+        !String(obj.titulo || '').trim() || !String(obj.universo || '').trim()) {
+      alert('La criatura ' + (i + 1) + ' del JSON no tiene título o universo. No se ha añadido ninguna.');
+      return;
     }
-    alert('Criaturas añadidas con éxito.');
+    delete obj.id; // el ID lo asigna el guardado
+  }
+
+  if (guardando) return;
+  guardando = true;
+  enviarJsonBtn.disabled = true;
+  try {
+    // Una sola escritura y un solo commit para todo el lote.
+    const resp = await fetch('/agregar-criaturas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(objetos)
+    });
+    if (!resp.ok) {
+      alert('Error al añadir las criaturas: ' + await resp.text());
+      return;
+    }
+    const resultado = await resp.json();
+    alert('Criaturas añadidas con éxito: ' + resultado.ids.length +
+          ' (IDs ' + resultado.ids.join(', ') + ').');
     jsonInput.value = '';
   } catch (error) {
-    alert('Error al enviar criaturas.');
+    alert('Error al enviar criaturas: ' + (error.message || error));
     console.error(error);
+  } finally {
+    guardando = false;
+    enviarJsonBtn.disabled = false;
   }
 });
 

@@ -11,31 +11,27 @@ let modoVista = 'universo';       // 'universo' | 'alfabeto' | 'especie'
 
 let mapaTiposUniversos = {};      // cache: nombreUniverso -> tipo
 
-// Cargar tipos de universos (solo una vez)
-async function cargarMapaTiposUniversos() {
-  if (Object.keys(mapaTiposUniversos).length > 0) return; // ya está cargado
-
-  const res = await fetch('/api/universos');
-  const universos = await res.json();
-  universos.forEach(u => {
-    mapaTiposUniversos[u.nombre] = u.tipo;
-  });
-}
-
-// Carga las criaturas desde el servidor
+// Carga las criaturas desde el servidor.
+// Criaturas y universos se piden una sola vez cada uno, en paralelo:
+// la misma respuesta de universos sirve para resolver ?universo= /
+// ?tipo= y para el mapa de tipos (antes se pedía dos veces).
 async function cargarCriaturas() {
   try {
-    const res = await fetch('/api/criaturas');
-    criaturas = await res.json();
+    const [resCriaturas, resUniversos] = await Promise.all([
+      fetch('/api/criaturas'),
+      fetch('/api/universos')
+    ]);
+    criaturas = await resCriaturas.json();
+    const universos = await resUniversos.json();
+    universos.forEach(u => {
+      mapaTiposUniversos[u.nombre] = u.tipo;
+    });
 
     const urlParams = new URLSearchParams(window.location.search);
     const universoId = urlParams.get('universo');
     const tipoUniverso = urlParams.get('tipo');
 
     if (universoId) {
-      const resUniversos = await fetch('/api/universos');
-      const universos = await resUniversos.json();
-
       const universoObj = universos.find(u => String(u.id) === String(universoId));
       if (universoObj) {
         criaturas = criaturas.filter(c => c.universo === universoObj.nombre);
@@ -47,9 +43,6 @@ async function cargarCriaturas() {
       }
     } 
     else if (tipoUniverso) {
-      const resUniversos = await fetch('/api/universos');
-      const universos = await resUniversos.json();
-
       const universosFiltrados = universos.filter(
         u => u.tipo.toLowerCase() === tipoUniverso.toLowerCase()
       );
@@ -69,8 +62,6 @@ async function cargarCriaturas() {
       btnReinicio.style.display = 'none';
     }
 
-    // 👇 aquí cargamos los tipos de universos antes de agrupar
-    await cargarMapaTiposUniversos();
     ordenarYMostrar();
   } catch (err) {
     listaUniversosDiv.textContent = 'Error cargando criaturas.';
@@ -78,23 +69,37 @@ async function cargarCriaturas() {
   }
 }
 
-// 🔍 Eliminar por parámetro ?del=ID
-const urlParams = new URLSearchParams(window.location.search);
-const idAEliminar = urlParams.get('del');
-if (idAEliminar) eliminarPorUrl(idAEliminar);
-
-function eliminarPorUrl(id) {
-  fetch(`/eliminar-criatura/${id}`, { method: 'DELETE' })
-    .then(res => {
-      if (!res.ok) throw new Error('No se pudo eliminar');
-      return res.json();
-    })
-    .then(() => window.location.href = 'listado.html')
-    .catch(err => {
-      alert('Error al eliminar criatura desde URL');
-      console.error(err);
+// 🔍 Eliminar por parámetro ?del=ID — SOLO con confirmación explícita.
+// Antes, visitar la URL con el token guardado borraba directamente.
+// Ahora se busca la criatura, se pide confirmación con su nombre y,
+// si se cancela, no se toca nada.
+async function eliminarPorUrl(id) {
+  try {
+    const res = await fetch('/api/criaturas');
+    const lista = await res.json();
+    const criatura = lista.find(c => String(c.id) === String(id));
+    if (!criatura) {
+      alert('No existe ninguna criatura con ID ' + id + '. No se ha eliminado nada.');
       window.location.href = 'listado.html';
-    });
+      return;
+    }
+    const confirmado = confirm(
+      '¿Seguro que quieres eliminar «' + criatura.titulo + '» (ID ' + criatura.id + ')?\n' +
+      'Esta acción no se puede deshacer desde la web.'
+    );
+    if (!confirmado) {
+      window.location.href = 'listado.html';
+      return;
+    }
+    const resDel = await fetch(`/eliminar-criatura/${id}`, { method: 'DELETE' });
+    if (!resDel.ok) throw new Error(await resDel.text());
+    alert('«' + criatura.titulo + '» eliminada.');
+    window.location.href = 'listado.html';
+  } catch (err) {
+    alert('Error al eliminar: ' + (err.message || err));
+    console.error(err);
+    window.location.href = 'listado.html';
+  }
 }
 
 // 🔹 Agrupar por universo (unitarios juntos)
@@ -284,5 +289,11 @@ if (btnAlternarVista) {
   });
 }
 
-// Inicializa
-cargarCriaturas();
+// Inicializa: si viene ?del=ID se gestiona el borrado (con
+// confirmación) y no se carga el índice hasta resolverlo.
+const idAEliminar = new URLSearchParams(window.location.search).get('del');
+if (idAEliminar) {
+  eliminarPorUrl(idAEliminar);
+} else {
+  cargarCriaturas();
+}

@@ -34,7 +34,11 @@ async function subirArchivoADropbox(file) {
       })
     }
   );
-  if (!res.ok) throw new Error("GitHub no dejó subir la imagen (" + res.status + ")");
+  if (!res.ok) {
+    throw window.errorGitHub
+      ? await window.errorGitHub(res, "GitHub no dejó subir la imagen")
+      : new Error("GitHub no dejó subir la imagen (" + res.status + ")");
+  }
   return `https://raw.githubusercontent.com/${window.BESTIARIO_REPO}/${window.BESTIARIO_BRANCH}/${ruta}`;
 }
 
@@ -72,7 +76,7 @@ function activarBotonSubida(input) {
         alert("Imagen subida con éxito 🚀");
       } catch (err) {
         console.error(err);
-        alert("Error al subir la imagen");
+        alert("Error al subir la imagen: " + (err.message || err));
       } finally {
         btn.textContent = "Subir";
         btn.disabled = false;

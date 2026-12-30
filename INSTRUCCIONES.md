@@ -44,5 +44,8 @@ Crear el token:
   tipo "Añadir criatura: ...".
 - Si guardas desde el móvil y el PC casi a la vez, GitHub puede rechazar
   el segundo guardado; recarga la página y repítelo.
-- La imagen de fondo `public/img/fondobook.jpg` pesa 20 MB y hará que la
-  web cargue lenta en el móvil. Conviene comprimirla a menos de 1 MB.
+- Las imágenes locales de `public/img/` están optimizadas en WebP
+  (pergamino y textura del cuaderno). El antiguo fondo de 20 MB
+  (`fondobook.jpg`), que ya no se usaba, se retiró en la Fase 1.
+- Al visitar `listado.html?del=ID` la web pide confirmación con el
+  nombre de la criatura antes de eliminar nada.

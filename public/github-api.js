@@ -34,7 +34,84 @@ function b64DecodeUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-async function leerJsonRepo(archivo) {
+// Mensaje de error legible a partir de la respuesta de GitHub.
+// Solo un 401 (token inválido o caducado) borra el token guardado:
+// un 403 suele ser límite temporal de la API y no debe obligar a
+// pegar el token otra vez.
+async function errorGitHub(res, accion) {
+  let detalle = "";
+  try {
+    const cuerpo = await res.clone().json();
+    if (cuerpo && cuerpo.message) detalle = cuerpo.message;
+  } catch (e) { /* respuesta sin JSON: nos quedamos con el código */ }
+
+  if (res.status === 401) {
+    localStorage.removeItem("bestiario_github_token");
+    return new Error(
+      accion + ": el token de GitHub no es válido o ha caducado (401). " +
+      "Se ha borrado el guardado; al guardar de nuevo se te pedirá otro." +
+      (detalle ? " GitHub dice: " + detalle : "")
+    );
+  }
+  if (res.status === 403 || res.status === 429) {
+    const restantes = res.headers.get("x-ratelimit-remaining");
+    const esLimite = restantes === "0" || /rate limit/i.test(detalle);
+    return new Error(
+      accion + " (" + res.status + ")" +
+      (esLimite
+        ? ": límite temporal de peticiones de GitHub alcanzado. Espera unos minutos y reinténtalo; tu token sigue guardado."
+        : ": GitHub ha rechazado la petición. Tu token sigue guardado.") +
+      (detalle ? " GitHub dice: " + detalle : "")
+    );
+  }
+  return new Error(
+    accion + " (" + res.status + ")" + (detalle ? ". GitHub dice: " + detalle : "")
+  );
+}
+window.errorGitHub = errorGitHub;
+
+// === Caché corta de lecturas ===
+// Navegar entre índice, universos y ficha ya no descarga el JSON
+// completo cada vez: se reutiliza durante 30 segundos (memoria y
+// sessionStorage). Al guardar cualquier cambio se invalida, así la
+// siguiente lectura tras guardar es siempre fresca.
+const CACHE_TTL_MS = 30000;
+const cacheMemoria = new Map();    // archivo -> { t, datos }
+const lecturasEnCurso = new Map(); // archivo -> Promise (deduplica)
+
+function leerCache(archivo) {
+  const enMemoria = cacheMemoria.get(archivo);
+  if (enMemoria && Date.now() - enMemoria.t < CACHE_TTL_MS) {
+    return structuredClone(enMemoria.datos);
+  }
+  try {
+    const guardado = sessionStorage.getItem("bestiario_cache_" + archivo);
+    if (guardado) {
+      const { t, datos } = JSON.parse(guardado);
+      if (Date.now() - t < CACHE_TTL_MS) {
+        cacheMemoria.set(archivo, { t, datos });
+        return structuredClone(datos);
+      }
+    }
+  } catch (e) { /* sessionStorage no disponible: seguimos sin caché */ }
+  return null;
+}
+
+function guardarCache(archivo, datos) {
+  const entrada = { t: Date.now(), datos };
+  cacheMemoria.set(archivo, entrada);
+  try {
+    sessionStorage.setItem("bestiario_cache_" + archivo, JSON.stringify(entrada));
+  } catch (e) { /* si no cabe, queda solo la caché en memoria */ }
+}
+
+function invalidarCache(archivo) {
+  cacheMemoria.delete(archivo);
+  lecturasEnCurso.delete(archivo);
+  try { sessionStorage.removeItem("bestiario_cache_" + archivo); } catch (e) {}
+}
+
+async function leerJsonRepoSinCache(archivo) {
   // Leemos con la API de GitHub y no con raw.githubusercontent.com:
   // el CDN de "raw" cachea el JSON unos minutos y la web enseñaba
   // la lista antigua justo después de guardar una criatura.
@@ -50,6 +127,22 @@ async function leerJsonRepo(archivo) {
   const res = await fetchOriginal(url, { cache: "no-store" });
   if (!res.ok) throw new Error("No se pudo leer " + archivo);
   return res.json();
+}
+
+async function leerJsonRepo(archivo) {
+  const enCache = leerCache(archivo);
+  if (enCache) return enCache;
+  if (lecturasEnCurso.has(archivo)) {
+    return structuredClone(await lecturasEnCurso.get(archivo));
+  }
+  const promesa = leerJsonRepoSinCache(archivo)
+    .then(datos => {
+      guardarCache(archivo, datos);
+      return datos;
+    })
+    .finally(() => lecturasEnCurso.delete(archivo));
+  lecturasEnCurso.set(archivo, promesa);
+  return structuredClone(await promesa);
 }
 
 // Al volver atrás, algunos navegadores restauran la página tal cual
@@ -71,7 +164,7 @@ async function modificarJsonRepo(archivo, mensaje, mutador) {
     Accept: "application/vnd.github+json"
   };
   const getRes = await fetchOriginal(`${api}?ref=${BESTIARIO_BRANCH}`, { headers });
-  if (!getRes.ok) throw new Error("GitHub no dejó leer " + archivo + " (" + getRes.status + ")");
+  if (!getRes.ok) throw await errorGitHub(getRes, "GitHub no dejó leer " + archivo);
   const meta = await getRes.json();
   const datos = JSON.parse(b64DecodeUtf8(meta.content));
   const resultado = mutador(datos);
@@ -86,11 +179,10 @@ async function modificarJsonRepo(archivo, mensaje, mutador) {
     })
   });
   if (!putRes.ok) {
-    if (putRes.status === 401 || putRes.status === 403) {
-      localStorage.removeItem("bestiario_github_token");
-    }
-    throw new Error("GitHub no dejó guardar " + archivo + " (" + putRes.status + ")");
+    throw await errorGitHub(putRes, "GitHub no dejó guardar " + archivo);
   }
+  // Tras guardar, la siguiente lectura debe ser fresca sí o sí.
+  invalidarCache(archivo);
   return resultado;
 }
 
@@ -129,23 +221,40 @@ window.fetch = async function (input, init = {}) {
     if (method === "GET" && es(/\/api\/universos$/)) {
       return respuestaJson(await leerJsonRepo("universos.json"));
     }
-    if (method === "GET" && es(/\/max-id$/)) {
-      const criaturas = await leerJsonRepo("criaturas.json");
-      return respuestaJson({ maxId: maxId(criaturas) });
-    }
-    if (method === "GET" && es(/\/max-id-universos$/)) {
-      const universos = await leerJsonRepo("universos.json");
-      return respuestaJson({ maxId: maxId(universos) });
-    }
     if (method === "POST" && es(/\/agregar-criatura$/)) {
       const nueva = JSON.parse(init.body);
-      await modificarJsonRepo("criaturas.json", "Añadir criatura: " + (nueva.titulo || ""), (criaturas) => {
+      const id = await modificarJsonRepo("criaturas.json", "Añadir criatura: " + (nueva.titulo || ""), (criaturas) => {
         if (!nueva.id || criaturas.some(c => c.id === nueva.id)) {
           nueva.id = maxId(criaturas) + 1;
         }
         criaturas.push(nueva);
+        return nueva.id;
       });
-      return respuestaTexto("Criatura agregada con éxito");
+      return respuestaJson({ mensaje: "Criatura agregada con éxito", id });
+    }
+    if (method === "POST" && es(/\/agregar-criaturas$/)) {
+      // Lote del modo JSON: una sola lectura, una sola escritura,
+      // un solo commit. Los IDs se asignan sobre los datos recién
+      // leídos, sin lectura previa de max-id.
+      const lote = JSON.parse(init.body);
+      if (!Array.isArray(lote) || lote.length === 0) {
+        return respuestaTexto("El lote está vacío", 400);
+      }
+      const ids = await modificarJsonRepo(
+        "criaturas.json",
+        "Añadir " + lote.length + (lote.length === 1 ? " criatura" : " criaturas"),
+        (criaturas) => {
+          let siguiente = maxId(criaturas) + 1;
+          const asignados = [];
+          lote.forEach(nueva => {
+            nueva.id = siguiente++;
+            criaturas.push(nueva);
+            asignados.push(nueva.id);
+          });
+          return asignados;
+        }
+      );
+      return respuestaJson({ mensaje: "Criaturas agregadas con éxito", ids });
     }
     if (method === "PUT" && es(/\/actualizar-criatura\/(\d+)$/)) {
       const id = parseInt(ruta.match(/\/actualizar-criatura\/(\d+)$/)[1]);
@@ -181,13 +290,14 @@ window.fetch = async function (input, init = {}) {
     }
     if (method === "POST" && es(/\/agregar-universo$/)) {
       const nuevo = JSON.parse(init.body);
-      await modificarJsonRepo("universos.json", "Añadir universo: " + (nuevo.nombre || ""), (universos) => {
+      const id = await modificarJsonRepo("universos.json", "Añadir universo: " + (nuevo.nombre || ""), (universos) => {
         if (!nuevo.id || universos.some(u => u.id === nuevo.id)) {
           nuevo.id = maxId(universos) + 1;
         }
         universos.push(nuevo);
+        return nuevo.id;
       });
-      return respuestaTexto("Universo agregado con éxito");
+      return respuestaJson({ mensaje: "Universo agregado con éxito", id });
     }
   } catch (err) {
     console.error(err);

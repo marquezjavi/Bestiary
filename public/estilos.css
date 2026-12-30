@@ -13,7 +13,7 @@ body {
   max-width: 1000px;
   margin: 50px auto;
   /*background: #fdf5e6;*/
-  background-image: url(img/1000_F_318406182_GDeYjQqTV1NHuHKfm9FOM846pPn6hbFn.jpg);
+  background-image: url(img/textura-cuaderno.webp);
   box-shadow: 0 0 20px rgba(0,0,0,0.5);
   border: 10px solid #5a3e1b;
   border-left: 40px solid #4b3621;
@@ -196,7 +196,7 @@ color: #000000;
   justify-content: center;
   height: 90vh;
   font-family: 'IM Fell English', serif;
-  background: url('img/pergamino2.png') center center / cover no-repeat;
+  background: url('img/pergamino2.webp') center center / cover no-repeat;
   padding: 2rem;
   text-align: center;
 }

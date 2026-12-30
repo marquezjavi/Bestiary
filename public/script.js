@@ -7,22 +7,53 @@ function getQueryParam(param) {
   return params.get(param);
 }
 
+// Crea una imagen solo si la URL es http(s): así un campo importado
+// por JSON no puede inyectar HTML ni esquemas peligrosos en la ficha.
+// decoding asíncrono, carga diferida en secundarias/extras y texto de
+// reserva si el enlace externo falla.
+function crearImagen(url, alt, diferida) {
+  if (!url || !/^https?:\/\//i.test(String(url).trim())) return null;
+  const img = document.createElement('img');
+  img.alt = alt || '';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  if (diferida) img.loading = 'lazy';
+  img.addEventListener('error', () => {
+    const reserva = document.createElement('p');
+    reserva.textContent = 'Imagen no disponible';
+    img.replaceWith(reserva);
+  }, { once: true });
+  img.src = String(url).trim();
+  return img;
+}
+
 // Mostrar criatura
 function mostrarCriatura(criatura) {
-  
-  // Contenido principal (igual que antes)
+
+  // Contenido principal. Todo con textContent: ningún campo de la
+  // criatura se interpreta como HTML.
   document.getElementById('titulo').innerText = criatura.titulo;
-  document.getElementById('datos').innerHTML = `
-    <p><strong>Universo:</strong> ${criatura.universo}</p>
-    <p><strong>Especie:</strong> ${criatura.especie}</p>
-    <p><strong>Hábitat:</strong> ${criatura.habitat}</p>
-    <p><strong>Altura:</strong> ${criatura.altura}</p>
-    <p><strong>Rasgos:</strong> ${criatura.rasgos}</p>
-  `;
-  document.getElementById('descripcion1').innerText = criatura.descripcion1;
-  document.getElementById('descripcion2').innerText = criatura.descripcion2;
-  document.getElementById('imagen').innerHTML = `<img src="${criatura.imagen}" alt="${criatura.titulo}">`;
-  document.getElementById('imagen2').innerHTML = criatura.imagen2 ? `<img src="${criatura.imagen2}" alt="${criatura.titulo} imagen secundaria">` : '';
+  const datos = document.getElementById('datos');
+  datos.replaceChildren();
+  [
+    ['Universo', criatura.universo],
+    ['Especie', criatura.especie],
+    ['Hábitat', criatura.habitat],
+    ['Altura', criatura.altura],
+    ['Rasgos', criatura.rasgos]
+  ].forEach(([etiqueta, valor]) => {
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = etiqueta + ':';
+    p.append(strong, document.createTextNode(' ' + (valor || '')));
+    datos.appendChild(p);
+  });
+  document.getElementById('descripcion1').innerText = criatura.descripcion1 || '';
+  document.getElementById('descripcion2').innerText = criatura.descripcion2 || '';
+  const imgPrincipal = crearImagen(criatura.imagen, criatura.titulo, false);
+  document.getElementById('imagen').replaceChildren(...(imgPrincipal ? [imgPrincipal] : []));
+  const imgSecundaria = crearImagen(criatura.imagen2, criatura.titulo + ' imagen secundaria', true);
+  document.getElementById('imagen2').replaceChildren(...(imgSecundaria ? [imgSecundaria] : []));
   document.getElementById('title').innerText = `${criatura.titulo} - Bestiario`;
   // Limpia los contenidos extra previos
   const paginaIzquierda = document.getElementById('pagina-izquierda');
@@ -53,10 +84,8 @@ if (Array.isArray(criatura.contenido)) {
       bloque.appendChild(p);
     }
     if (seccionExtra.imagen) {
-      const img = document.createElement('img');
-      img.src = seccionExtra.imagen;
-      img.alt = `Contenido extra de ${criatura.titulo}`;
-      bloque.appendChild(img);
+      const img = crearImagen(seccionExtra.imagen, `Contenido extra de ${criatura.titulo}`, true);
+      if (img) bloque.appendChild(img);
     }
 
     destino.appendChild(bloque);

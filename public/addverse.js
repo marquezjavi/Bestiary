@@ -1,37 +1,27 @@
 const formulario = document.getElementById('formulario');
 
-async function obtenerSiguienteId() {
-    try {
-        const res = await fetch('/max-id-universos'); // Cambia si tu endpoint es otro
-        if (res.ok) {
-            const data = await res.json();
-            return data.maxId + 1;
-        } else {
-            return 1;
-        }
-    } catch {
-        return 1;
-    }
-}
+let guardando = false;
 
 formulario.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    const siguienteId = await obtenerSiguienteId();
+    if (guardando) return;
     const tematicasInput = document.getElementById('tematicas').value.trim();
     const tematicas = tematicasInput
         ? tematicasInput.split(',').map(t => t.trim()).filter(t => t !== '')
         : [];
 
+    // El ID lo asigna github-api.js al guardar, sin lectura previa.
     const nuevoUniverso = {
-        id: siguienteId,
         nombre: document.getElementById('nombre').value.trim(),
         tipo: document.getElementById('tipoSelect').value.trim(),
         tematicas: tematicas
     };
 
+    const btnGuardar = formulario.querySelector('[type="submit"]');
+    guardando = true;
+    if (btnGuardar) btnGuardar.disabled = true;
     try {
-        const respuesta = await fetch('/agregar-universo', {  // Cambia la ruta según backend
+        const respuesta = await fetch('/agregar-universo', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(nuevoUniverso)
@@ -41,10 +31,13 @@ formulario.addEventListener('submit', async (e) => {
             alert('Universo añadido con éxito');
             formulario.reset();
         } else {
-            alert('Error al añadir universo');
+            alert('Error al añadir universo: ' + await respuesta.text());
         }
     } catch (error) {
-        alert('Error de conexión con el servidor');
+        alert('Error al añadir universo: ' + (error.message || error));
         console.error(error);
+    } finally {
+        guardando = false;
+        if (btnGuardar) btnGuardar.disabled = false;
     }
 });

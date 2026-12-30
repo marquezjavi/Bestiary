@@ -1,10 +1,16 @@
 const id = new URLSearchParams(window.location.search).get("id");
 let criatura = null;
+let guardando = false;
 
-// Cargar universos
-fetch("/api/universos")
-  .then(res => res.json())
-  .then(universos => {
+// Cargar universos y criatura a la vez y rellenar el formulario solo
+// cuando estén los dos: antes cargaban en paralelo y, si la criatura
+// llegaba antes que las opciones del selector, el universo podía
+// quedar mal seleccionado y guardarse así.
+Promise.all([
+  fetch("/api/universos").then(res => res.json()),
+  fetch("/api/criaturas").then(res => res.json())
+])
+  .then(([universos, criaturas]) => {
     const select = document.getElementById("universoSelect");
     universos.forEach(u => {
       const opt = document.createElement("option");
@@ -12,17 +18,21 @@ fetch("/api/universos")
       opt.textContent = u.nombre;
       select.appendChild(opt);
     });
-  });
 
-// Cargar criatura
-fetch("/api/criaturas")
-  .then(res => res.json())
-  .then(criaturas => {
     criatura = criaturas.find(c => c.id == id);
     if (!criatura) return alert("Criatura no encontrada");
 
     document.getElementById("titulo").value = criatura.titulo || "";
-    document.getElementById("universoSelect").value = criatura.universo || "";
+    select.value = criatura.universo || "";
+    if (select.value !== (criatura.universo || "")) {
+      // El universo de la criatura ya no existe en universos.json:
+      // se añade como opción para no cambiarlo en silencio al guardar.
+      const opt = document.createElement("option");
+      opt.value = criatura.universo;
+      opt.textContent = criatura.universo + " (ya no existe)";
+      select.appendChild(opt);
+      select.value = criatura.universo;
+    }
     document.getElementById("especie").value = criatura.especie || "";
     document.getElementById("habitat").value = criatura.habitat || "";
     document.getElementById("altura").value = criatura.altura || "";
@@ -40,6 +50,10 @@ fetch("/api/criaturas")
 
     // Activa subida en los inputs principales
     inicializarSubida(["imagen", "imagen2"]);
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Error cargando la criatura: " + (err.message || err));
   });
 
 // Crear sección
@@ -125,6 +139,8 @@ document.getElementById("agregar-seccion").addEventListener("click", () => {
 // Guardar cambios
 document.getElementById("formulario").addEventListener("submit", e => {
   e.preventDefault();
+  if (guardando) return;
+  if (!criatura) return alert("La criatura aún no ha cargado; espera un momento.");
 
   const secciones = Array.from(document.querySelectorAll(".seccion-extra")).map(div => ({
     texto: div.querySelector(".extra-texto").value.trim(),
@@ -146,18 +162,26 @@ document.getElementById("formulario").addEventListener("submit", e => {
     contenido: secciones
   };
 
+  const btnGuardar = e.target.querySelector('[type="submit"]');
+  guardando = true;
+  if (btnGuardar) btnGuardar.disabled = true;
+
   fetch(`/actualizar-criatura/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(actualizada)
   })
-    .then(res => {
-      if (!res.ok) throw new Error("Error al guardar");
+    .then(async res => {
+      if (!res.ok) throw new Error(await res.text());
       alert("Cambios guardados con éxito");
       window.location.href = `web.html?id=${id}`;
     })
     .catch(err => {
       console.error(err);
-      alert("Error al guardar cambios");
+      alert("Error al guardar cambios: " + (err.message || err));
+    })
+    .finally(() => {
+      guardando = false;
+      if (btnGuardar) btnGuardar.disabled = false;
     });
 });
