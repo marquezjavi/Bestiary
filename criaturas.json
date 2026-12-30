@@ -4803,5 +4803,19 @@
         "texto": "Es solo una parte de Cthulhu: según el lore del juego, la entidad completa fue desmembrada por los dríadas hace siglos, y sus órganos —el ojo, el cerebro, el esqueleto— vagan por el mundo buscando reunirse. Por eso tantos jefes de Terraria son, en realidad, trozos del mismo dios."
       }
     ]
+  },
+  {
+    "id": 323,
+    "titulo": "Esqueletrón",
+    "universo": "Terraria",
+    "especie": "Esqueleto, Alma Maldita",
+    "habitat": "Mazmorra",
+    "altura": "5 m el craneo",
+    "rasgos": "Un cráneo colosal con dos manos esqueléticas flotantes, sin cuerpo.",
+    "descripcion1": "Esqueletrón guarda la Mazmorra, la gran estructura de ladrillos de la superficie. En su puerta espera un anciano maldito: si se habla con él de noche, pide que lo liberen de su maldición y se transforma en Esqueletrón. Sin derrotarlo, entrar en la Mazmorra es una sentencia de muerte, porque sus guardianes aparecen al instante.",
+    "descripcion2": "La pelea consiste en destruir primero sus manos y luego el cráneo, esquivando sus giros. Al caer, el anciano queda libre y se convierte en el Buhonero, el NPC que vende objetos de mazmorra. En modo Experto, Esqueletrón suelta el Guante de hueso, que lanza huesos que aturden.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617140557_1000116459.jpg",
+    "imagen2": null,
+    "contenido": []
   }
 ]
