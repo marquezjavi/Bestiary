@@ -4859,5 +4859,19 @@
     "imagen": "https://i.ytimg.com/vi/hnXFfS69qfc/maxresdefault.jpg",
     "imagen2": "https://i.ytimg.com/vi/8gCfDDFaTDY/sddefault.jpg",
     "contenido": []
+  },
+  {
+    "id": 327,
+    "titulo": "Pez Gato",
+    "universo": "Castle Crashers",
+    "especie": "Gato-pez gigante",
+    "habitat": "Río",
+    "altura": "8 m",
+    "rasgos": "Cabeza de gato peludo a rayas, con bigotes, orejas puntiagudas y una boca enorme llena de dientes, sobre un cuerpo de pez con aletas.",
+    "descripcion1": "Tras escapar del trol gigante del molino montados en ciervos, los caballeros caen al río y avanzan nadando o sobre flotadores entre peces agresivos, hasta que el Rey aparece con su barco y un cañonazo anuncia al jefe: una criatura mitad gato, mitad pez, montada por un oso, a la que los osos parecen tener por mascota o deidad de sus aguas.\nLo monta un oso blanco que lo guía. Tose bolas de pelo contra el barco del Rey, da puñetazos que tiran a los caballeros de sus flotadores, se sumerge para atacar desde debajo del agua y, al final, nada de un lado a otro embistiendo todo lo que pilla.",
+    "descripcion2": "La pelea es distinta a todas las demás: los caballeros pelean en el agua, con la movilidad reducida, mientras el barco del Rey les da apoyo de artillería. La clave está en destruir las bolas de pelo que escupe —si una golpea el barco, el cañón no puede disparar— y atraerlo frente al cañón para que el disparo lo deje aturdido, con la lengua fuera y recibiendo daño extra. Al derrotarlo, el oso sale flotando, arrastrado por la corriente, y el camino hacia los campos de hierba alta queda abierto.",
+    "imagen": "https://i1.sndcdn.com/artworks-000245304376-8yqov6-t500x500.jpg",
+    "imagen2": "https://static.fandomspot.com/images/04/31216/04-ninja-claw-castle-crashers-screenshot.jpg",
+    "contenido": []
   }
 ]
