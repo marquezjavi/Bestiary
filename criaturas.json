@@ -4873,5 +4873,24 @@
     "imagen": "https://i1.sndcdn.com/artworks-000245304376-8yqov6-t500x500.jpg",
     "imagen2": "https://static.fandomspot.com/images/04/31216/04-ninja-claw-castle-crashers-screenshot.jpg",
     "contenido": []
+  },
+  {
+    "titulo": "Krampus",
+    "universo": "Krampus",
+    "especie": "Demonio navideño",
+    "habitat": "Tormenta de nieve, subsuelo",
+    "altura": "2,4 m",
+    "rasgos": "Figura alta y encorvada, envuelta en una túnica roja remendada y raída con ribetes de pelo sucio, como un Santa Claus podrido. De la capucha salen dos cuernos largos y curvos de cabra, y su verdadero rostro se esconde tras una máscara de anciano barbudo resquebrajada",
+    "descripcion1": "Krampus no viene a por los niños que se han portado mal, sino a por quien pierde el espíritu navideño. Omi, la abuela de la familia Engel, lo llama «la sombra de San Nicolás»: un espíritu antiguo que acude cuando alguien reniega de la Navidad, como le pasó a ella de niña en la Europa de la guerra, cuando deseó que todos desaparecieran y Krampus se llevó a su pueblo entero al inframundo, dejándola viva como recordatorio con una bola-cascabel con su nombre.",
+    "descripcion2": "Cuando Max rompe su carta a Santa Claus tras las burlas de sus primos, una tormenta de nieve deja la casa incomunicada y Krampus empieza la cacería. Casi nunca ataca en persona al principio: manda por delante a sus secuaces, elfos oscuros enmascarados, hombres de jengibre vivos, juguetes poseídos como Der Klown, el muñeco de caja que se traga a sus víctimas, y una bestia que se mueve bajo la nieve. Él aparece al final, bajando por la chimenea o esperando junto a su trineo, para cobrarse la deuda en persona.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798628017530_1000116597.jpg",
+    "imagen2": "https://www.syfy.com/sites/syfy/files/styles/scale_862/public/2023/12/screen_shot_2023-12-05_at_9.57.21_am.jpg",
+    "contenido": [
+      {
+        "texto": "Krampus no siempre mata a sus víctimas: las colecciona. Cuando Max se arrepiente y se ofrece a cambio de su familia, despierta en la mañana de Navidad con todos vivos y felices, hasta que abre un regalo y encuentra la bola-cascabel de Krampus. La cámara se aleja y revela la verdad: la familia Engel vive dentro de una bola de nieve, en una estantería de la guarida subterránea de Krampus, junto a cientos de bolas con otras familias que también perdieron el espíritu navideño. Su castigo no es morir, es quedarse para siempre en una Navidad perfecta que ya no es suya, sabiendo que él les vigila.",
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnmpgiIy7cdLziJLfTG6Dfj2wO6a1KRNND4Rs9iO6--kUnJ5BlYKygzls&s=10"
+      }
+    ],
+    "id": 328
   }
 ]
