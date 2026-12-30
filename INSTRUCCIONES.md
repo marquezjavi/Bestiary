@@ -6,8 +6,10 @@
   (`public/github-api.js`).
 - Las imágenes nuevas se suben a la carpeta `uploads/` del repositorio.
   Dropbox ya no se usa y su token ya no está en el código.
-- `server.js` y `package.json` pueden quedarse en el repo para usar la
-  web en local como hasta ahora; no estorban.
+- El antiguo servidor Express (`server.js`, `package.json`,
+  `package-lock.json`) se retiró en la Fase 2: ya no hace falta.
+  Para probar en local basta un servidor estático, por ejemplo
+  `cd public && python3 -m http.server 8000`.
 
 ## Pasos
 1. Copia el contenido de este zip dentro de tu carpeta clonada
@@ -49,3 +51,6 @@ Crear el token:
   (`fondobook.jpg`), que ya no se usaba, se retiró en la Fase 1.
 - Al visitar `listado.html?del=ID` la web pide confirmación con el
   nombre de la criatura antes de eliminar nada.
+- Desde las Fases 2 y 3: CSS común en `public/estilos.css`,
+  formulario compartido entre añadir y editar, búsqueda sin
+  acentos, adaptación a móvil y enlaces reales en los índices.

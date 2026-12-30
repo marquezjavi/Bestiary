@@ -1,3 +1,11 @@
+function mostrarMensajeUniverso(texto, tipo) {
+    const el = document.getElementById('mensaje');
+    if (!el) { alert(texto); return; }
+    el.textContent = texto;
+    el.className = 'mensaje-formulario' + (tipo ? ' ' + tipo : '');
+    el.hidden = !texto;
+}
+
 const formulario = document.getElementById('formulario');
 
 let guardando = false;
@@ -17,24 +25,20 @@ formulario.addEventListener('submit', async (e) => {
         tematicas: tematicas
     };
 
+    if (!nuevoUniverso.nombre || !nuevoUniverso.tipo) {
+        mostrarMensajeUniverso('Falta el nombre o el tipo del universo.', 'error');
+        return;
+    }
     const btnGuardar = formulario.querySelector('[type="submit"]');
     guardando = true;
     if (btnGuardar) btnGuardar.disabled = true;
+    mostrarMensajeUniverso('Guardando…');
     try {
-        const respuesta = await fetch('/agregar-universo', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(nuevoUniverso)
-        });
-
-        if (respuesta.ok) {
-            alert('Universo añadido con éxito');
-            formulario.reset();
-        } else {
-            alert('Error al añadir universo: ' + await respuesta.text());
-        }
+        await BestiarioDatos.agregarUniverso(nuevoUniverso);
+        mostrarMensajeUniverso('Universo añadido con éxito', 'ok');
+        formulario.reset();
     } catch (error) {
-        alert('Error al añadir universo: ' + (error.message || error));
+        mostrarMensajeUniverso('Error al añadir universo: ' + (error.message || error), 'error');
         console.error(error);
     } finally {
         guardando = false;

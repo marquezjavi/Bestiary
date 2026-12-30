@@ -2,57 +2,62 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title id="title">Cuaderno de Campo - Bestiario</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
-   <link rel="icon" href="img/draco.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="img/textura-cuaderno.webp">
+  <link rel="preload" as="image" href="img/pergamino2.webp">
+  <link rel="icon" href="img/draco.ico" type="image/x-icon">
 </head>
-<body>
+<body class="pagina-ficha">
   <div class="contenedor-principal">
-  <div class="nav-button">
-    <a href="add.html">Añadir Criatura</a>
-  </div>
-  <div class="nav-button right">
-    <a id="editar-btn" href="#">Editar</a>
-  </div>
-  <div class="nav-button left">
-  <a href="listado.html">Índice</a>
-</div>
- <div class="nav-button mid">
-    <a href="index.html">Inicio</a>
-  </div>
-  <div class="cuaderno">
-    <div class="lomo"></div>
-    
-    <div class="pagina izquierda" id="pagina-izquierda">
-      <div class="titulo" id="titulo"></div>
-      <div class="datos" id="datos"></div>
-      <div class="descripcion  " id="descripcion1"></div>
-      <div class="imagen imagen2" id="imagen2"></div>
+    <div class="nav-button">
+      <a href="add.html">Añadir Criatura</a>
+    </div>
+    <div class="nav-button right">
+      <a id="editar-btn" href="#">Editar</a>
+    </div>
+    <div class="nav-button left">
+      <a href="listado.html">Índice</a>
+    </div>
+    <div class="nav-button mid">
+      <a href="index.html">Inicio</a>
     </div>
 
-    <div class="pagina">
-      <div class="imagen" id="imagen"></div>
-      <div class="descripcion" id="descripcion2"></div>
-      
+    <p class="estado" id="estado" role="status">Abriendo el cuaderno…</p>
+
+    <div class="cuaderno" style="display:none;">
+      <div class="lomo"></div>
+
+      <div class="pagina izquierda" id="pagina-izquierda">
+        <h1 class="titulo" id="titulo"></h1>
+        <div class="datos" id="datos"></div>
+        <div class="descripcion" id="descripcion1"></div>
+        <div class="imagen imagen2" id="imagen2"></div>
+      </div>
+
+      <div class="pagina">
+        <div class="imagen" id="imagen"></div>
+        <div class="descripcion" id="descripcion2"></div>
+      </div>
+    </div>
+
+    <div class="navegacion" style="display:none;">
+      <button id="prev" aria-label="Criatura anterior">←</button>
+      <button id="next" aria-label="Criatura siguiente">→</button>
+    </div>
+
+    <div class="portada" id="portada-universo" style="display:none; flex-direction: column; align-items: center; justify-content: center;">
+      <div class="marco-portada">
+        <h2 id="titulo-universo"></h2>
+      </div>
     </div>
   </div>
-  
-  <div class="navegacion">
-    <button id="prev">←</button>
-    <button id="next">→</button>
-  </div>
-<div class="portada" id="portada-universo" style="display:none; flex-direction: column; align-items: center; justify-content: center;">
-  <div class="marco-portada">
-    <h2 id="titulo-universo"></h2>
-  </div>
-</div>
 
-</div>
   <script src="github-api.js"></script>
   <script src="script.js"></script>
-
 </body>
 </html>

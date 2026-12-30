@@ -15,14 +15,24 @@ let mapaTiposUniversos = {};      // cache: nombreUniverso -> tipo
 // Criaturas y universos se piden una sola vez cada uno, en paralelo:
 // la misma respuesta de universos sirve para resolver ?universo= /
 // ?tipo= y para el mapa de tipos (antes se pedía dos veces).
+const estadoDiv = document.getElementById('estado');
+function mostrarEstado(html, esError) {
+  if (!estadoDiv) return;
+  estadoDiv.innerHTML = html || '';
+  estadoDiv.className = 'estado' + (esError ? ' estado-error' : '');
+  estadoDiv.hidden = !html;
+  const btn = estadoDiv.querySelector('button');
+  if (btn) btn.addEventListener('click', () => location.reload());
+}
+
 async function cargarCriaturas() {
+  mostrarEstado('Cargando criaturas…');
   try {
-    const [resCriaturas, resUniversos] = await Promise.all([
-      fetch('/api/criaturas'),
-      fetch('/api/universos')
+    const [listaCriaturas, universos] = await Promise.all([
+      BestiarioDatos.leerCriaturas(),
+      BestiarioDatos.leerUniversos()
     ]);
-    criaturas = await resCriaturas.json();
-    const universos = await resUniversos.json();
+    criaturas = listaCriaturas;
     universos.forEach(u => {
       mapaTiposUniversos[u.nombre] = u.tipo;
     });
@@ -62,9 +72,14 @@ async function cargarCriaturas() {
       btnReinicio.style.display = 'none';
     }
 
+    criaturas.forEach(c => {
+      c._busqueda = [c.titulo, c.universo, c.especie, c.habitat].map(normalizarTexto);
+    });
+    mostrarEstado('');
     ordenarYMostrar();
   } catch (err) {
-    listaUniversosDiv.textContent = 'Error cargando criaturas.';
+    mostrarEstado('Error cargando criaturas. Revisa tu conexión.' +
+      '<button type="button">Reintentar</button>', true);
     console.error(err);
   }
 }
@@ -75,8 +90,7 @@ async function cargarCriaturas() {
 // si se cancela, no se toca nada.
 async function eliminarPorUrl(id) {
   try {
-    const res = await fetch('/api/criaturas');
-    const lista = await res.json();
+    const lista = await BestiarioDatos.leerCriaturas();
     const criatura = lista.find(c => String(c.id) === String(id));
     if (!criatura) {
       alert('No existe ninguna criatura con ID ' + id + '. No se ha eliminado nada.');
@@ -91,8 +105,7 @@ async function eliminarPorUrl(id) {
       window.location.href = 'listado.html';
       return;
     }
-    const resDel = await fetch(`/eliminar-criatura/${id}`, { method: 'DELETE' });
-    if (!resDel.ok) throw new Error(await resDel.text());
+    await BestiarioDatos.eliminarCriatura(id);
     alert('«' + criatura.titulo + '» eliminada.');
     window.location.href = 'listado.html';
   } catch (err) {
@@ -170,82 +183,53 @@ function ordenarYMostrar() {
   mostrarUniversos();
 }
 
-// Renderiza usando gruposActuales + universosOrdenados
+function coincideFiltro(c, palabrasFiltro) {
+  const campos = c._busqueda || [c.titulo, c.universo, c.especie, c.habitat].map(normalizarTexto);
+  return palabrasFiltro.every(p => campos.some(campo => campo.includes(p)));
+}
+
 function mostrarUniversos() {
-  const filtroTexto = filtroInput.value.toLowerCase().trim();
+  const filtroTexto = normalizarTexto(filtroInput.value);
   const palabrasFiltro = filtroTexto === '' ? [] : filtroTexto.split(/\s+/);
-
   listaUniversosDiv.innerHTML = '';
-
-  const todasFiltradas = criaturas.filter(c => {
-    const campos = [
-      c.titulo?.toLowerCase() || '',
-      c.universo?.toLowerCase() || '',
-      c.especie?.toLowerCase() || '',
-      c.habitat?.toLowerCase() || ''
-    ];
-    return palabrasFiltro.every(p => campos.some(campo => campo.includes(p)));
-  });
-
+  const todasFiltradas = criaturas.filter(c => coincideFiltro(c, palabrasFiltro));
   const contadorDiv = document.getElementById('contador-global');
-  if (todasFiltradas.length === 1) {
-    contadorDiv.textContent = `Mostrando ${todasFiltradas.length} criatura de ${criaturas.length}`;
-  } else {
-    contadorDiv.textContent = `Mostrando ${todasFiltradas.length} criaturas de ${criaturas.length}`;
+  contadorDiv.textContent = todasFiltradas.length === 1
+    ? `Mostrando 1 criatura de ${criaturas.length}`
+    : `Mostrando ${todasFiltradas.length} criaturas de ${criaturas.length}`;
+  if (todasFiltradas.length === 0) {
+    mostrarEstado('Ninguna criatura coincide con ese filtro.');
+    btnCargarMas.style.display = 'none';
+    return;
   }
-
-  const clavesConCriaturas = universosOrdenados.filter(clave => {
-    const lista = gruposActuales[clave] || [];
-    return lista.some(c => {
-      const campos = [
-        c.titulo?.toLowerCase() || '',
-        c.universo?.toLowerCase() || '',
-        c.especie?.toLowerCase() || '',
-        c.habitat?.toLowerCase() || ''
-      ];
-      return palabrasFiltro.every(p => campos.some(campo => campo.includes(p)));
-    });
-  });
-
+  mostrarEstado('');
+  const clavesConCriaturas = universosOrdenados.filter(clave =>
+    (gruposActuales[clave] || []).some(c => coincideFiltro(c, palabrasFiltro)));
   const clavesAMostrar = clavesConCriaturas.slice(0, universosMostrados);
-
   clavesAMostrar.forEach(clave => {
-    const lista = (gruposActuales[clave] || []).filter(c => {
-      const campos = [
-        c.titulo?.toLowerCase() || '',
-        c.universo?.toLowerCase() || '',
-        c.especie?.toLowerCase() || '',
-        c.habitat?.toLowerCase() || ''
-      ];
-      return palabrasFiltro.every(p => campos.some(campo => campo.includes(p)));
-    }).sort((a, b) => a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
-
+    const lista = (gruposActuales[clave] || [])
+      .filter(c => coincideFiltro(c, palabrasFiltro))
+      .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
     if (lista.length === 0) return;
-
     const divUniverso = document.createElement('div');
     divUniverso.classList.add('universo-group');
-
-    const h2 = document.createElement('div');
+    const h2 = document.createElement('h2');
     h2.classList.add('universo-title');
     h2.textContent = `${clave} (${lista.length} criaturas)`;
     divUniverso.appendChild(h2);
-
     const ul = document.createElement('ul');
     ul.classList.add('criaturas-list');
-
     lista.forEach(c => {
       const li = document.createElement('li');
-      li.textContent = c.titulo;
-      li.addEventListener('click', () => {
-        window.location.href = `web.html?id=${encodeURIComponent(c.id)}`;
-      });
+      const enlace = document.createElement('a');
+      enlace.href = `web.html?id=${encodeURIComponent(c.id)}`;
+      enlace.textContent = c.titulo;
+      li.appendChild(enlace);
       ul.appendChild(li);
     });
-
     divUniverso.appendChild(ul);
     listaUniversosDiv.appendChild(divUniverso);
   });
-
   btnCargarMas.style.display = (universosMostrados >= clavesConCriaturas.length) ? 'none' : 'inline-block';
 }
 

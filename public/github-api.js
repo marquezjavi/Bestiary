@@ -323,3 +323,52 @@ window.fetch = async function (input, init = {}) {
 
   return fetchOriginal(input, init);
 };
+
+// === Capa de datos con nombre propio (Fase 2) ===
+// El resto de páginas usa estas funciones en vez de llamar a las
+// rutas falsas del antiguo servidor (/api/criaturas, etc.). Por
+// debajo siguen siendo las mismas operaciones contra GitHub, con
+// la misma caché de 30 s, el reintento ante 409 y el mismo manejo
+// del token. La interceptación de fetch se conserva solo como
+// compatibilidad; el código nuevo debe usar BestiarioDatos.
+async function pedirDatos(ruta, init) {
+  const res = await window.fetch(ruta, init);
+  if (!res.ok) throw new Error(await res.text());
+  const texto = await res.text();
+  try { return JSON.parse(texto); } catch { return texto; }
+}
+window.BestiarioDatos = {
+  leerCriaturas: () => pedirDatos("/api/criaturas"),
+  leerUniversos: () => pedirDatos("/api/universos"),
+  agregarCriatura: (criatura) => pedirDatos("/agregar-criatura", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(criatura)
+  }),
+  agregarCriaturas: (lote) => pedirDatos("/agregar-criaturas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lote)
+  }),
+  actualizarCriatura: (id, cambios) => pedirDatos(`/actualizar-criatura/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cambios)
+  }),
+  eliminarCriatura: (id) => pedirDatos(`/eliminar-criatura/${id}`, { method: "DELETE" }),
+  agregarUniverso: (universo) => pedirDatos("/agregar-universo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(universo)
+  })
+};
+
+// Texto comparable sin acentos ni mayúsculas, para buscar
+// «pokemon» y encontrar «Pokémon» (Fase 2).
+window.normalizarTexto = function (texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+};

@@ -12,24 +12,39 @@ const GRUPOS_POR_CARGA = 5;
 let vistaPorTipo = true; // 👈 por defecto agrupamos por tipo
 
 // Cargar universos.json
+const estadoDiv = document.getElementById("estado");
+function mostrarEstado(html, esError) {
+  if (!estadoDiv) return;
+  estadoDiv.innerHTML = html || "";
+  estadoDiv.className = "estado" + (esError ? " estado-error" : "");
+  estadoDiv.hidden = !html;
+  const btn = estadoDiv.querySelector("button");
+  if (btn) btn.addEventListener("click", () => location.reload());
+}
+
 async function cargarUniversos() {
+  mostrarEstado("Cargando universos…");
   try {
-    const res = await fetch("/api/universos");
-    if (!res.ok) throw new Error("No se pudo cargar universos.json");
-    universos = await res.json();
+    universos = await BestiarioDatos.leerUniversos();
+    universos.forEach(u => {
+      u._busqueda = [u.nombre, u.tipo, ...(u.tematicas || [])].map(normalizarTexto);
+    });
 
     // Obtener tipos únicos ordenados
     const tipos = [...new Set(universos.map(u => u.tipo))];
     tiposOrdenados = tipos.sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
 
+    mostrarEstado("");
     aplicarFiltro();
   } catch (err) {
+    mostrarEstado("Error cargando universos. Revisa tu conexión." +
+      '<button type="button">Reintentar</button>', true);
     console.error("Error cargando universos:", err);
   }
 }
 
 function aplicarFiltro() {
-  const filtroTexto = filtroInput.value.toLowerCase().trim();
+  const filtroTexto = normalizarTexto(filtroInput.value);
   const palabrasFiltro = filtroTexto === "" ? [] : filtroTexto.split(/\s+/);
 
   if (vistaPorTipo) {
@@ -37,12 +52,7 @@ function aplicarFiltro() {
     tiposFiltrados = tiposOrdenados.filter(tipo => {
       return universos.some(u => {
         if (u.tipo !== tipo) return false;
-        const campos = [
-          u.nombre?.toLowerCase() || "",
-          u.tipo?.toLowerCase() || "",
-          ...(u.tematicas?.map(t => t.toLowerCase()) || [])
-        ];
-        return palabrasFiltro.every(p => campos.some(campo => campo.includes(p)));
+        return palabrasFiltro.every(p => u._busqueda.some(campo => campo.includes(p)));
       });
     });
   } else {
@@ -53,6 +63,12 @@ function aplicarFiltro() {
 
   indiceCarga = 0;
   listaTiposDiv.innerHTML = "";
+  if (!universos.some(filtrarUniverso)) {
+    mostrarEstado("Ningún universo coincide con ese filtro.");
+    cargarMasBtn.style.display = "none";
+    return;
+  }
+  mostrarEstado("");
   mostrarMas();
 }
 
@@ -74,7 +90,7 @@ function mostrarMas() {
     const divGroup = document.createElement("div");
     divGroup.classList.add("tipo-group");
 
-    const h2 = document.createElement("div");
+    const h2 = document.createElement("h2");
     h2.classList.add("tipo-title");
 
     // Crear enlace al listado filtrado por tipo
@@ -96,10 +112,10 @@ function mostrarMas() {
 
     lista.forEach(u => {
       const li = document.createElement("li");
-      li.textContent = u.nombre;
-      li.addEventListener("click", () => {
-        window.location.href = `listado.html?universo=${encodeURIComponent(u.id)}`;
-      });
+      const enlace = document.createElement("a");
+      enlace.href = `listado.html?universo=${encodeURIComponent(u.id)}`;
+      enlace.textContent = u.nombre;
+      li.appendChild(enlace);
       ul.appendChild(li);
     });
 
@@ -112,7 +128,7 @@ function mostrarMas() {
 }
 
 function filtrarUniverso(u) {
-  const filtroTexto = filtroInput.value.toLowerCase().trim();
+  const filtroTexto = normalizarTexto(filtroInput.value);
   if (!filtroTexto) return true;
   const palabrasFiltro = filtroTexto.split(/\s+/);
   const campos = [

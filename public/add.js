@@ -4,108 +4,56 @@ const toggleModoBtn = document.getElementById('toggleModo');
 const jsonInput = document.getElementById('jsonInput');
 const enviarJsonBtn = document.getElementById('enviarJson');
 
-let modoFormulario = true; // Por defecto modo formulario
-let contadorSecciones = 0;
+let modoFormulario = true;
+let guardando = false;
+let universos = [];
 
-// === UNIVERSOS ===
 async function cargarUniversos() {
   try {
-    const res = await fetch('/api/universos');
-    if (!res.ok) throw new Error('No se pudo cargar el JSON de universos');
-    const universos = await res.json();
-
-    const select = document.getElementById('universoSelect');
-
-    // Limpia opciones antiguas
-    select.innerHTML = "";
-
-    universos.forEach(u => {
-      const option = document.createElement('option');
-      option.value = u.nombre;
-      option.textContent = u.nombre;
-      select.appendChild(option);
-    });
-
-    // 👇 Activa Choices.js en el select (solo una vez)
-    if (!select.classList.contains("choices-initialized")) {
-      new Choices(select, {
-        searchEnabled: true,   // activa el buscador
-        shouldSort: false,     // mantiene el orden del JSON
-        itemSelectText: ''     // quita el texto de ayuda
-      });
-      select.classList.add("choices-initialized");
-    }
-
+    universos = await BestiarioDatos.leerUniversos();
+    rellenarUniversos(universos);
   } catch (error) {
     console.error('Error al cargar universos:', error);
+    mostrarMensaje('No se pudieron cargar los universos. Revisa tu conexión y recarga la página.', 'error');
   }
 }
 
-// Alternar formulario / JSON
 toggleModoBtn.addEventListener('click', () => {
   modoFormulario = !modoFormulario;
-  if (modoFormulario) {
-    formulario.style.display = 'block';
-    modoJSONDiv.style.display = 'none';
-    toggleModoBtn.textContent = 'Cambiar a modo JSON';
-  } else {
-    formulario.style.display = 'none';
-    modoJSONDiv.style.display = 'block';
-    toggleModoBtn.textContent = 'Cambiar a modo formulario';
-  }
+  formulario.style.display = modoFormulario ? 'block' : 'none';
+  modoJSONDiv.style.display = modoFormulario ? 'none' : 'block';
+  toggleModoBtn.textContent = modoFormulario ? 'Cambiar a modo JSON' : 'Cambiar a modo formulario';
 });
 
-let guardando = false;
-
 // === Envío modo formulario ===
-// El ID lo asigna github-api.js sobre los datos recién leídos al
-// guardar; ya no hace falta la lectura previa de max-id.
 formulario.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (guardando) return;
 
-  const nuevaCriatura = {
-    titulo: document.getElementById('titulo').value.trim(),
-    universo: document.getElementById('universoSelect').value.trim(),
-    especie: document.getElementById('especie').value.trim(),
-    habitat: document.getElementById('habitat').value.trim(),
-    altura: document.getElementById('altura').value.trim(),
-    rasgos: document.getElementById('rasgos').value.trim(),
-    descripcion1: document.getElementById('descripcion1').value.trim(),
-    descripcion2: document.getElementById('descripcion2').value.trim(),
-    imagen: document.getElementById('imagen').value.trim(),
-    imagen2: document.getElementById('imagen2').value.trim() || null
-  };
+  const nuevaCriatura = leerFormularioCriatura();
+  const error = validarCriatura(nuevaCriatura, universos);
+  if (error) { mostrarMensaje(error, 'error'); return; }
 
-  // Contenido adicional
-  const contenido = [];
-  document.querySelectorAll('#secciones-dinamicas .seccion-extra').forEach(seccion => {
-    const texto = seccion.querySelector('textarea').value.trim();
-    const imagen = seccion.querySelector('input').value.trim();
-    const bloque = {};
-    if (texto) bloque.texto = texto;
-    if (imagen) bloque.imagen = imagen;
-    if (Object.keys(bloque).length > 0) contenido.push(bloque);
-  });
-  nuevaCriatura.contenido = contenido;
+  try {
+    const existentes = await BestiarioDatos.leerCriaturas();
+    if (hayDuplicada(nuevaCriatura, existentes) &&
+        !confirm('Ya existe «' + nuevaCriatura.titulo + '» en ' + nuevaCriatura.universo +
+                 '. ¿Añadirla igualmente?')) {
+      return;
+    }
+  } catch (err) { /* si no se puede comprobar, el guardado dirá */ }
 
   const btnGuardar = formulario.querySelector('[type="submit"]');
   guardando = true;
   if (btnGuardar) btnGuardar.disabled = true;
+  mostrarMensaje('Guardando…');
   try {
-    const respuesta = await fetch('/agregar-criatura', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(nuevaCriatura)
-    });
-    if (respuesta.ok) {
-      alert('Criatura añadida con éxito');
-      formulario.reset();
-    } else {
-      alert('Error al añadir criatura: ' + await respuesta.text());
-    }
+    await BestiarioDatos.agregarCriatura(nuevaCriatura);
+    mostrarMensaje('Criatura añadida con éxito', 'ok');
+    formulario.reset();
+    document.getElementById('secciones-dinamicas').replaceChildren();
   } catch (error) {
-    alert('Error al añadir criatura: ' + (error.message || error));
+    mostrarMensaje('Error al añadir criatura: ' + (error.message || error), 'error');
     console.error(error);
   } finally {
     guardando = false;
@@ -116,52 +64,45 @@ formulario.addEventListener('submit', async (e) => {
 // === Envío modo JSON ===
 enviarJsonBtn.addEventListener('click', async () => {
   const texto = jsonInput.value.trim();
-  if (!texto) {
-    alert('El campo JSON está vacío.');
-    return;
-  }
+  if (!texto) { mostrarMensaje('El campo JSON está vacío.', 'error', 'mensaje-json'); return; }
 
   let objetos;
   try {
     objetos = JSON.parse(texto);
     if (!Array.isArray(objetos)) objetos = [objetos];
   } catch {
-    alert('JSON inválido.');
+    mostrarMensaje('JSON inválido.', 'error', 'mensaje-json');
     return;
   }
 
-  // Validación básica de todo el lote antes de guardar nada:
+  // Validación completa de todo el lote antes de guardar nada:
   // si un objeto está mal, no entra ninguno.
   for (let i = 0; i < objetos.length; i++) {
     const obj = objetos[i];
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj) ||
-        !String(obj.titulo || '').trim() || !String(obj.universo || '').trim()) {
-      alert('La criatura ' + (i + 1) + ' del JSON no tiene título o universo. No se ha añadido ninguna.');
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      mostrarMensaje('El elemento ' + (i + 1) + ' del JSON no es una criatura. No se ha añadido ninguna.', 'error', 'mensaje-json');
       return;
     }
     delete obj.id; // el ID lo asigna el guardado
+    obj.contenido = Array.isArray(obj.contenido) ? obj.contenido : [];
+    const error = validarCriatura(obj, universos);
+    if (error) {
+      mostrarMensaje('Criatura ' + (i + 1) + ' del JSON: ' + error + ' No se ha añadido ninguna.', 'error', 'mensaje-json');
+      return;
+    }
   }
 
   if (guardando) return;
   guardando = true;
   enviarJsonBtn.disabled = true;
+  mostrarMensaje('Guardando…', '', 'mensaje-json');
   try {
-    // Una sola escritura y un solo commit para todo el lote.
-    const resp = await fetch('/agregar-criaturas', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(objetos)
-    });
-    if (!resp.ok) {
-      alert('Error al añadir las criaturas: ' + await resp.text());
-      return;
-    }
-    const resultado = await resp.json();
-    alert('Criaturas añadidas con éxito: ' + resultado.ids.length +
-          ' (IDs ' + resultado.ids.join(', ') + ').');
+    const resultado = await BestiarioDatos.agregarCriaturas(objetos);
+    mostrarMensaje('Criaturas añadidas con éxito: ' + resultado.ids.length +
+                   ' (IDs ' + resultado.ids.join(', ') + ').', 'ok', 'mensaje-json');
     jsonInput.value = '';
   } catch (error) {
-    alert('Error al enviar criaturas: ' + (error.message || error));
+    mostrarMensaje('Error al enviar criaturas: ' + (error.message || error), 'error', 'mensaje-json');
     console.error(error);
   } finally {
     guardando = false;
@@ -169,35 +110,12 @@ enviarJsonBtn.addEventListener('click', async () => {
   }
 });
 
-// === Agregar secciones dinámicas ===
 document.getElementById('agregar-seccion').addEventListener('click', () => {
-  const contenedor = document.getElementById('secciones-dinamicas');
-  const seccion = document.createElement('div');
-  seccion.classList.add('seccion-extra');
-  seccion.innerHTML = `
-    <textarea name="texto${contadorSecciones}" placeholder="Texto (opcional)"></textarea>
-    <input type="text" name="imagen${contadorSecciones}" placeholder="URL de imagen (opcional)">
-    <button type="button" class="eliminar-seccion">❌ Eliminar</button>
-    <hr>
-  `;
-  contenedor.appendChild(seccion);
-
-  // Activar subida en este nuevo input
-  const nuevoInput = seccion.querySelector("input[type=text]");
-  activarBotonSubida(nuevoInput);
-
-  contadorSecciones++;
+  agregarSeccionFormulario();
 });
 
-// Eliminar secciones
-document.getElementById('secciones-dinamicas').addEventListener('click', e => {
-  if (e.target.classList.contains('eliminar-seccion')) {
-    e.target.parentElement.remove();
-  }
-});
-
-// === Inicializar ===
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener('DOMContentLoaded', () => {
   cargarUniversos();
-  inicializarSubida(["imagen", "imagen2"]);
+  activarArrastreSecciones();
+  inicializarSubida(['imagen', 'imagen2']);
 });

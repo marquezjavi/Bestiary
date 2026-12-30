@@ -1,204 +1,43 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Índice de Universos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap"
-        rel="stylesheet" />
-
-    <link rel="icon" href="img/draco.ico" type="image/x-icon" />
-    <style>
-        /* Adaptación para que quede con la misma estética */
-
-        body {
-            margin: 0;
-            padding: 0;
-            background: #a68c6d url('https://www.transparenttextures.com/patterns/old-map.png');
-            font-family: 'IM Fell English', serif;
-            color: #3e2f1c;
-            padding: 50px 20px 20px;
-        }
-
-        .cuaderno {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fdf5e6;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-            border: 10px solid #5a3e1b;
-            border-left: 40px solid #4b3621;
-            position: relative;
-            padding: 30px 40px;
-            min-height: 600px;
-        }
-
-        h1 {
-            font-family: 'Reenie Beanie', cursive;
-            font-size: 3em;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .filtro {
-            width: 100%;
-            padding: 10px;
-            font-size: 1.1rem;
-            border: 2px solid #8b5e3c;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            box-sizing: border-box;
-        }
-
-        .tipo-group {
-            margin-bottom: 1.8rem;
-        }
-
-        .tipo-title {
-            font-weight: bold;
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #8b5e3c;
-            padding-bottom: 5px;
-        }
-
-        ul.universos-list {
-            list-style: none;
-            padding-left: 20px;
-            max-height: 250px;
-            overflow-y: auto;
-            border: 1px solid #8b5e3c;
-            border-radius: 4px;
-            background: #f8f0d4;
-        }
-
-        ul.universos-list li {
-            margin: 6px 0;
-            cursor: pointer;
-            color: #8b5e3c;
-            transition: color 0.3s;
-            font-size: 1.1rem;
-        }
-
-        ul.universos-list li:hover {
-            color: #4b3a2f;
-            text-decoration: underline;
-        }
-
-        #cargar-mas {
-            display: block;
-            margin: 20px auto 0;
-            cursor: pointer;
-            padding: 10px 20px;
-            border: 2px solid #8b5e3c;
-            background: none;
-            color: #8b5e3c;
-            font-weight: bold;
-            border-radius: 6px;
-            transition: background 0.3s, color 0.3s;
-            font-family: 'IM Fell English', serif;
-            font-size: 1.2rem;
-            width: 200px;
-            text-align: center;
-        }
-
-        #cargar-mas:hover {
-            background: #8b5e3c;
-            color: #fff;
-        }
-
-        .nav-button {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            background-color: #5a3e1b;
-            padding: 10px 15px;
-            border-radius: 6px;
-            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-        }
-
-        .nav-button a {
-            color: #fff3e0;
-            text-decoration: none;
-            font-family: 'IM Fell English', serif;
-            font-weight: bold;
-        }
-
-        .nav-button a:hover {
-            text-decoration: underline;
-        }
-
-        .nav-button.left {
-            left: 15px;
-            right: auto;
-            /* para que no se superponga con el derecho */
-        }
-
-        #alternar-vista,
-        #reinicio {
-            display: block;
-            margin: 10px auto 20px;
-            cursor: pointer;
-            padding: 8px 16px;
-            border: 2px solid #8b5e3c;
-            background: none;
-            color: #8b5e3c;
-            font-weight: bold;
-            border-radius: 6px;
-            font-family: 'IM Fell English', serif;
-            font-size: 1rem;
-        }
-
-        #alternar-vista:hover,
-        #reinicio:hover {
-            background: #8b5e3c;
-            color: #fff;
-        }
-
-        .nav-button.mid {
-            top: 75px;
-            left: 15px;
-            right: auto;
-            /* para que no se superponga con el derecho */
-        }
-          .nav-button.right {
-      top: 75px;
-      right: 15px;
-      left: auto;
-      /* para que no se superponga con el derecho */
-    }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Índice de Universos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" href="img/draco.ico" type="image/x-icon">
 </head>
-
-<body>
-    <div class="nav-button left">
-        <a href="index.html">Inicio</a>
-    </div>
-    <div class="nav-button">
-        <a href="web.html">← Volver al Bestiario</a>
-    </div>
-    <div class="nav-button mid">
-        <a href="addverse.html">Añadir Universo</a>
-    </div>
-      <div class="nav-button right">
-    <a  href="listado.html">Indice Criaturas</a>
+<body class="pagina-indice indice-universos">
+  <div class="nav-button left">
+    <a href="index.html">Inicio</a>
   </div>
-    <div class="cuaderno">
-        <h1 id="titulo-pagina">Índice de Universos</h1>
+  <div class="nav-button">
+    <a href="web.html">← Volver al Bestiario</a>
+  </div>
+  <div class="nav-button mid">
+    <a href="addverse.html">Añadir Universo</a>
+  </div>
+  <div class="nav-button right">
+    <a href="listado.html">Indice Criaturas</a>
+  </div>
 
-        <!-- Filtro -->
-        <input type="text" class="filtro" id="filtroInput" placeholder="Filtrar por nombre, tipo y tematicas.">
-         <button id="alternar-vista">Alternar Vista</button>
-        <!-- Contenedor donde se pintan los grupos -->
-        <div id="listaTipos"></div>
+  <div class="cuaderno">
+    <h1 id="titulo-pagina">Índice de Universos</h1>
 
-        <!-- Botón cargar más -->
-        <button id="cargar-mas" style="display:none;">Cargar más</button>
-    </div>
-    <script src="github-api.js"></script>
+    <label class="etiqueta-filtro" for="filtroInput">Filtrar universos</label>
+    <input type="text" class="filtro" id="filtroInput" placeholder="Filtrar por nombre, tipo y tematicas.">
+    <button id="alternar-vista">Alternar Vista</button>
+
+    <p class="estado" id="estado" role="status">Cargando universos…</p>
+    <div id="listaTipos"></div>
+
+    <button id="cargar-mas" style="display:none;">Cargar más</button>
+  </div>
+
+  <script src="github-api.js"></script>
   <script src="list_uni.js"></script>
 </body>
-
 </html>

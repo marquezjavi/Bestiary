@@ -167,18 +167,23 @@ function cambiarEntrada(delta) {
     // Activar animación hacia posición visible
     entrante.classList.add('visible');
     entrante.classList.remove(claseEntrada);
-  }, 100); // Debe coincidir con la duración CSS
+  }, 500); // Coincide con la transición CSS de 0,5 s
 }
 
 
 
-// Mostrar entrada actual según tipo
+// Mostrar entrada actual según tipo. La URL se actualiza para
+// poder recargar, compartir o volver atrás sin perder la ficha.
 function mostrarEntradaActual() {
   const actual = entradas[indice];
+  const estado = document.getElementById('estado');
+  if (estado) estado.hidden = true;
   if (esPortada(actual)) {
     mostrarPortada(actual.universo);
+    history.replaceState(null, '', 'web.html');
   } else {
     mostrarCriatura(actual);
+    history.replaceState(null, '', `web.html?id=${actual.id}`);
   }
 }
 
@@ -190,8 +195,7 @@ function actualizarBotones() {
 }
 
 // Carga inicial
-fetch('/api/criaturas')
-  .then(res => res.json())
+BestiarioDatos.leerCriaturas()
   .then(data => {
     const grupos = {};
     data.forEach(c => {
@@ -215,14 +219,49 @@ fetch('/api/criaturas')
         mostrarEntradaActual();
         return;
       } else {
-        alert('Criatura no encontrada. Mostrando inicio.');
+        const estado = document.getElementById('estado');
+        if (estado) {
+          estado.textContent = 'Criatura no encontrada. Mostrando el inicio del bestiario.';
+          estado.className = 'estado estado-error';
+          estado.hidden = false;
+        }
         indice = 0;
       }
     }
 
     mostrarEntradaActual();
+  })
+  .catch(err => {
+    console.error(err);
+    const estado = document.getElementById('estado');
+    if (estado) {
+      estado.innerHTML = 'Error cargando el bestiario. Revisa tu conexión.' +
+        '<button type="button">Reintentar</button>';
+      estado.className = 'estado estado-error';
+      estado.hidden = false;
+      estado.querySelector('button').addEventListener('click', () => location.reload());
+    }
   });
 
 // Eventos de navegación
 document.getElementById('prev').addEventListener('click', () => cambiarEntrada(-1));
 document.getElementById('next').addEventListener('click', () => cambiarEntrada(1));
+
+
+// Flechas del teclado y gesto de deslizar en móvil (Fase 3).
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' && indice > 0) cambiarEntrada(-1);
+  if (e.key === 'ArrowRight' && indice < entradas.length - 1) cambiarEntrada(1);
+});
+let toqueX = null;
+document.addEventListener('touchstart', e => {
+  toqueX = e.changedTouches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (toqueX === null) return;
+  const desplazamiento = e.changedTouches[0].clientX - toqueX;
+  toqueX = null;
+  if (Math.abs(desplazamiento) < 60) return;
+  if (desplazamiento < 0 && indice < entradas.length - 1) cambiarEntrada(1);
+  if (desplazamiento > 0 && indice > 0) cambiarEntrada(-1);
+}, { passive: true });
