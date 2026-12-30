@@ -4910,5 +4910,23 @@
       }
     ],
     "id": 329
+  },
+  {
+    "titulo": "Doppelganger",
+    "universo": "Marvel",
+    "especie": "Doble monstruoso, Criatura extradimensional",
+    "habitat": "La Tierra, Dimensión de las manifestaciones",
+    "altura": "1,96",
+    "rasgos": "Copia monstruosa de Spider-Man con el traje rojo y azul deformado sobre un cuerpo más grande y musculoso: seis brazos terminados en manos de tres dedos con garras, una boca llena de colmillos y ojos blancos sin pupilas.",
+    "descripcion1": "Doppelganger nació durante la Guerra del Infinito, cuando el Magus —la encarnación del mal de Adam Warlock— creó dobles monstruosos de los héroes de la Tierra usando materia de la Dimensión de las Manifestaciones, y el de Spider-Man salió como una criatura salvaje de seis brazos (*The Infinity War* #1, 1992, de Jim Starlin, Ron Lim y Al Milgrom). Al caer el Magus, todos sus dobles se desvanecieron menos este: Demogoblin lo había revivido con energía sobrenatural tras su primera pelea, y eso lo ancló a la Tierra como una bestia suelta por Nueva York.",
+    "descripcion2": "Doppelganger nació durante la Guerra del Infinito, cuando el Magus —la encarnación del mal de Adam Warlock— creó dobles monstruosos de los héroes de la Tierra usando materia de la Dimensión de las Manifestaciones, y el de Spider-Man salió como una criatura salvaje de seis brazos. Al caer el Magus, todos sus dobles se desvanecieron menos este: Demogoblin lo había revivido con energía sobrenatural tras su primera pelea, y eso lo ancló a la Tierra como una bestia suelta por Nueva York.",
+    "imagen": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798638111934_1000116621.jpg",
+    "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798638117957_1000116620.jpg",
+    "contenido": [
+      {
+        "texto": "Conserva la agilidad, los reflejos y la capacidad de trepar por las paredes de Peter Parker, pero es bastante más fuerte que él y dispara telarañas orgánicas afiladas como cuchillas desde los antebrazos. Su mente es casi animal: no habla, apenas razona y actúa por instinto, como una bestia de presa que sigue a quien lo alimenta o lo domina."
+      }
+    ],
+    "id": 330
   }
 ]
