@@ -11,6 +11,10 @@ let modoVista = 'universo';       // 'universo' | 'alfabeto' | 'especie'
 
 let mapaTiposUniversos = {};      // cache: nombreUniverso -> tipo
 
+function textoContadorCriaturas(cantidad) {
+  return cantidad + (cantidad === 1 ? ' criatura' : ' criaturas');
+}
+
 // Carga las criaturas desde el servidor.
 // Criaturas y universos se piden una sola vez cada uno, en paralelo:
 // la misma respuesta de universos sirve para resolver ?universo= /
@@ -194,9 +198,8 @@ function mostrarUniversos() {
   listaUniversosDiv.innerHTML = '';
   const todasFiltradas = criaturas.filter(c => coincideFiltro(c, palabrasFiltro));
   const contadorDiv = document.getElementById('contador-global');
-  contadorDiv.textContent = todasFiltradas.length === 1
-    ? `Mostrando 1 criatura de ${criaturas.length}`
-    : `Mostrando ${todasFiltradas.length} criaturas de ${criaturas.length}`;
+  contadorDiv.textContent =
+    `Mostrando ${textoContadorCriaturas(todasFiltradas.length)} de ${criaturas.length}`;
   if (todasFiltradas.length === 0) {
     mostrarEstado('Ninguna criatura coincide con ese filtro.');
     btnCargarMas.style.display = 'none';
@@ -215,7 +218,7 @@ function mostrarUniversos() {
     divUniverso.classList.add('universo-group');
     const h2 = document.createElement('h2');
     h2.classList.add('universo-title');
-    h2.textContent = `${clave} (${lista.length} criaturas)`;
+    h2.textContent = `${clave} (${textoContadorCriaturas(lista.length)})`;
     divUniverso.appendChild(h2);
     const ul = document.createElement('ul');
     ul.classList.add('criaturas-list');

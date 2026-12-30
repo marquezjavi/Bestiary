@@ -269,7 +269,12 @@ window.fetch = async function (input, init = {}) {
           return asignados;
         }
       );
-      return respuestaJson({ mensaje: "Criaturas agregadas con éxito", ids });
+      return respuestaJson({
+        mensaje: ids.length === 1
+          ? "Criatura agregada con éxito"
+          : "Criaturas agregadas con éxito",
+        ids
+      });
     }
     if (method === "PUT" && es(/\/actualizar-criatura\/(\d+)$/)) {
       const id = parseInt(ruta.match(/\/actualizar-criatura\/(\d+)$/)[1]);

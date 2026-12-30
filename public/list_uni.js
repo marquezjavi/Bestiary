@@ -11,6 +11,10 @@ const GRUPOS_POR_CARGA = 5;
 
 let vistaPorTipo = true; // 👈 por defecto agrupamos por tipo
 
+function textoContadorUniversos(cantidad) {
+  return cantidad + (cantidad === 1 ? " universo" : " universos");
+}
+
 // Cargar universos.json
 const estadoDiv = document.getElementById("estado");
 function mostrarEstado(html, esError) {
@@ -97,7 +101,7 @@ function mostrarMas() {
     const link = document.createElement("a");
     link.href = `listado.html?tipo=${encodeURIComponent(clave)}`;
     link.textContent = vistaPorTipo
-      ? `${clave} (${lista.length} universos)`
+      ? `${clave} (${textoContadorUniversos(lista.length)})`
       : `${clave} (${lista.length})`;
     link.style.cursor = "pointer";
     link.style.textDecoration = "none"; // opcional, quitar subrayado

@@ -98,8 +98,11 @@ enviarJsonBtn.addEventListener('click', async () => {
   mostrarMensaje('Guardando…', '', 'mensaje-json');
   try {
     const resultado = await BestiarioDatos.agregarCriaturas(objetos);
-    mostrarMensaje('Criaturas añadidas con éxito: ' + resultado.ids.length +
-                   ' (IDs ' + resultado.ids.join(', ') + ').', 'ok', 'mensaje-json');
+    const cantidad = resultado.ids.length;
+    mostrarMensaje((cantidad === 1
+                     ? 'Criatura añadida con éxito: 1 (ID '
+                     : 'Criaturas añadidas con éxito: ' + cantidad + ' (IDs ') +
+                   resultado.ids.join(', ') + ').', 'ok', 'mensaje-json');
     jsonInput.value = '';
   } catch (error) {
     mostrarMensaje('Error al enviar criaturas: ' + (error.message || error), 'error', 'mensaje-json');
