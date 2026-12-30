@@ -1,6 +1,7 @@
 const id = new URLSearchParams(window.location.search).get("id");
 let criatura = null;
 let guardando = false;
+let eliminando = false;
 
 // Cargar universos y criatura a la vez y rellenar el formulario solo
 // cuando estén los dos: antes cargaban en paralelo y, si la criatura
@@ -184,4 +185,35 @@ document.getElementById("formulario").addEventListener("submit", e => {
       guardando = false;
       if (btnGuardar) btnGuardar.disabled = false;
     });
+});
+
+// Eliminar criatura: misma confirmación y mismo mecanismo de borrado
+// que el ?del=ID del listado. Cancelar no toca nada.
+document.getElementById("eliminar-criatura").addEventListener("click", async e => {
+  if (eliminando || guardando) return;
+  if (!criatura) return alert("La criatura aún no ha cargado; espera un momento.");
+
+  const confirmado = confirm(
+    '¿Seguro que quieres eliminar «' + criatura.titulo + '» (ID ' + criatura.id + ')?\n' +
+    'Esta acción no se puede deshacer desde la web.'
+  );
+  if (!confirmado) return;
+
+  const btnEliminar = e.currentTarget;
+  eliminando = true;
+  btnEliminar.disabled = true;
+  btnEliminar.textContent = "Eliminando...";
+
+  try {
+    const resDel = await fetch(`/eliminar-criatura/${id}`, { method: 'DELETE' });
+    if (!resDel.ok) throw new Error(await resDel.text());
+    alert('«' + criatura.titulo + '» eliminada.');
+    window.location.href = 'listado.html';
+  } catch (err) {
+    console.error(err);
+    alert('Error al eliminar: ' + (err.message || err));
+    eliminando = false;
+    btnEliminar.disabled = false;
+    btnEliminar.textContent = "Eliminar criatura";
+  }
 });

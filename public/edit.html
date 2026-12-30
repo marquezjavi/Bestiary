@@ -140,6 +140,28 @@
     #agregar-seccion{
       margin-bottom: 10px;
     }
+
+    .zona-peligro {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px dashed #a33;
+      text-align: center;
+    }
+
+    #eliminar-criatura {
+      background-color: red;
+      color: white;
+      font-size: 1.1em;
+    }
+
+    #eliminar-criatura:hover {
+      background-color: #b30000;
+    }
+
+    #eliminar-criatura:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
   </style>
 </head>
 
@@ -168,6 +190,10 @@
     <button type="button" id="agregar-seccion">➕ Añadir sección</button>
 
     <button type="submit">Guardar Cambios</button>
+
+    <div class="zona-peligro">
+      <button type="button" id="eliminar-criatura">Eliminar criatura</button>
+    </div>
   </form>
 
   <div class="nav-button">
