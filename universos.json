@@ -209,5 +209,15 @@
       "Animado",
       "Medieval"
     ]
+  },
+  {
+    "nombre": "Krampus",
+    "tipo": "Unitario",
+    "tematicas": [
+      "Terror",
+      "Navidad",
+      "Película"
+    ],
+    "id": 19
   }
 ]
