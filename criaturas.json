@@ -4845,5 +4845,19 @@
     "imagen": "https://i.ytimg.com/vi/M1x-O79gZko/maxresdefault.jpg",
     "imagen2": "https://raw.githubusercontent.com/marquezjavi/Bestiary/main/uploads/1798617663438_1000116460.jpg",
     "contenido": []
+  },
+  {
+    "id": 326,
+    "titulo": "Cíclope",
+    "universo": "Castle Crashers",
+    "especie": "Cíclope, Cyborg",
+    "habitat": "Fortaleza del cíclope",
+    "altura": "3 m",
+    "rasgos": "Un gigante tuerto con armadura y un casco con cresta roja, armado con una daga enorme.",
+    "descripcion1": "El Cíclope es el mejor amigo del Novio Cabeza de Cono, el jefe que intentaba casarse a la fuerza con la princesa verde en la boda que los caballeros revienten. Cuando el Novio muere, el Cíclope se lleva su cuerpo y a la princesa en un carruaje, y los caballeros lo persiguen hasta su fortaleza.\nSalta y golpea con la daga, y cuando se enfada se vuelve invulnerable por momentos mientras persigue a los caballeros.",
+    "descripcion2": "Allí lo encuentran de luto junto al ataúd de su amigo, con una fosa de lava preparada. Al ver a los caballeros, el duelo se convierte en furia y ataca. Al derrotarlo cae a la lava y muere, liberando a la princesa verde. Más adelante el Nigromante lo resucita como Cíclope no-muerto en el castillo del Mago Malvado.",
+    "imagen": "https://i.ytimg.com/vi/hnXFfS69qfc/maxresdefault.jpg",
+    "imagen2": "https://i.ytimg.com/vi/8gCfDDFaTDY/sddefault.jpg",
+    "contenido": []
   }
 ]
